@@ -8,11 +8,11 @@ has_ui: yes
 has_db: no
 has_backend: no
 has_frontend: yes
-current_stage: "3-test-plan"
-current_role: qa-engineer
+current_stage: "5a-code-review"
+current_role: frontend-implementer
 status: approved
-active_handoff: docs/sdlc/handoffs/M1-04c-to-frontend-implementer.md
-next_role: frontend-implementer
+active_handoff: docs/sdlc/handoffs/M1-05a-to-code-reviewer.md
+next_role: code-reviewer
 milestone: M1
 ---
 
@@ -29,4 +29,5 @@ milestone: M1
   - [02-ui/DESIGN.md](./02-ui/DESIGN.md)
   - [02-ui/prototype/index.html](./02-ui/prototype/index.html)
 - **Test Plan:** [03-test-plan.md](./03-test-plan.md)
-- **Active Handoff:** [M1-04c-to-frontend-implementer.md](./handoffs/M1-04c-to-frontend-implementer.md)
+- **M1 Stage 4c Implementation Report:** [M1-04c-impl-report.md](./milestones/M1/M1-04c-impl-report.md)
+- **Active Handoff:** [M1-05a-to-code-reviewer.md](./handoffs/M1-05a-to-code-reviewer.md)
