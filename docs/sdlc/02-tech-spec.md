@@ -8,7 +8,7 @@
   - [0002-custom-webgl-shader-and-fallback.md](./02-adr/0002-custom-webgl-shader-and-fallback.md) (`Accepted`) — Lightweight custom WebGL1 fragment shader progressive enhancement with static `<img>` fallback.
 
 ## 1. Summary
-`plumbing-spa` is a static, frontend-only React + TypeScript + Vite + Tailwind CSS single-page application for **Stillwater Plumbing** (Portland, OR), deployed to GitHub Pages under a repository subpath (default `/plumbing-spa/`). The architecture keeps zero backend, zero database, and zero secrets (`has_db: no`, `has_backend: no`, `has_frontend: yes`), organizing typed local domain data for services, neighborhood service areas, reviews, stats, and contact configuration behind `HashRouter` routes (`/`, `/services/:slug`, `/areas/:slug`, and `*` fallback). Visual progressive enhancements (WebGL1 hero portrait water-ripple and scroll-progress process band) strictly honor `prefers-reduced-motion: reduce` and degrade cleanly on non-WebGL or narrow (`320px`/`390px`) mobile viewports.
+`plumbing-spa` is a static, frontend-only React + TypeScript + Vite + Tailwind CSS single-page application in **Farsi (Persian)** with full **RTL (`dir="rtl"`, `lang="fa"`)** layout and typography, deployed to GitHub Pages under a repository subpath (default `/plumbing-spa/`). The architecture keeps zero backend, zero database, and zero secrets (`has_db: no`, `has_backend: no`, `has_frontend: yes`), organizing typed Farsi local domain data for services, neighborhood service areas, reviews, stats, and contact configuration behind `HashRouter` routes (`/`, `/services/:slug`, `/areas/:slug`, and `*` fallback). Visual progressive enhancements (WebGL1 hero portrait water-ripple and scroll-progress process band) strictly honor `prefers-reduced-motion: reduce` and degrade cleanly on non-WebGL or narrow (`320px`/`390px`) mobile viewports.
 
 ## 2. Current Behaviour (Verified)
 At Stage 2a, no application source code or Node dependencies exist in `/home/iman/Code/myGithub/plumbing-spa`:
@@ -20,9 +20,15 @@ At Stage 2a, no application source code or Node dependencies exist in `/home/ima
 
 ## 3. Proposed Design & Contracts
 
-### 3.1 Tech Stack & Build Configuration
+### 3.1 Tech Stack, Localization (Farsi / RTL) & Build Configuration
 - **Framework:** React `^18.3.1`, TypeScript `^5.6.0`, React Router `^6.28.0` (`HashRouter`).
 - **Build Tool:** Vite `^6.0.0` (`@vitejs/plugin-react`).
+- **Language & RTL Directionality:**
+  - Root HTML sets `<html lang="fa" dir="rtl">` in `index.html`.
+  - **All user-facing UI copy, navigation labels, service/area titles & descriptions, stats, process steps, reviews, error states, ARIA labels, and SEO metadata MUST be written in natural Farsi (Persian).**
+  - **Farsi/RTL Typography:** Use a self-hosted Persian webfont (such as `@fontsource/vazirmatn` or `@fontsource-variable/vazirmatn`) with clean system fallback (`'Vazirmatn', Tahoma, sans-serif`) so fonts render reliably offline and under GitHub Pages subpath hosting with zero external CDN failures.
+  - **RTL Layout Discipline:** Use Tailwind CSS logical utilities (`ms-*`, `me-*`, `ps-*`, `pe-*`, `start-*`, `end-*`, `text-start`, `text-end`, `rounded-s-*`, `rounded-e-*`) instead of physical `ml-*`/`mr-*`/`left-*`/`right-*`. Directional icons (arrows/chevrons) must mirror cleanly in RTL (`rtl:rotate-180` where applicable), and phone numbers/email strings inside RTL prose MUST use `<span dir="ltr">` (or `unicode-bidi: isolate`) so numerals and punctuation never scramble.
+  - **Route Slugs:** Keep URL route slugs in clean ASCII kebab-case (e.g., `#/services/emergency-leak`, `#/areas/vanak`) for reliable sharing without percent-encoding, while displaying full Farsi names and descriptions in the UI.
 - **Styling:** Tailwind CSS `^3.4.0` + PostCSS + Autoprefixer, with design tokens aligned to Stage 2b `02-ui/DESIGN.md` (including pine-green `#163c36` primary hero surface).
 - **Icons & Visuals:** `lucide-react` (tree-shaken icons) + bespoke inline SVG illustrations (brand mark, Willamette River neighborhood map) + local bundled hero portrait asset (`src/assets/hero-portrait.webp` or `.png`/`.svg` rasterized safely without external CDN dependencies).
 - **Quality & Testing:** `vitest`, `@testing-library/react`, `@testing-library/jest-dom`, `@testing-library/user-event`, `jsdom`, `eslint` (`typescript-eslint`, `eslint-plugin-react-hooks`, `eslint-plugin-jsx-a11y`), and `tsc --noEmit`.
@@ -48,22 +54,22 @@ export default defineConfig(({ command }) => ({
 | `*` | `NotFoundView` | Clear 404 fallback state with home link and direct `tel:`/`mailto:` CTAs |
 
 ### 3.3 Domain Data & Config Contracts (`src/config/` & `src/data/`)
-All business identity, phone, email, and reviews are static TypeScript modules with zero network requests and no database (`has_db: no`, `has_backend: no`). Fictional demo values MUST be isolated in `src/config/site.ts` and `src/data/reviews.ts` with `isPlaceholder: true` so real client values can replace them in one edit.
+All business identity, phone, email, and reviews are static TypeScript modules in **Farsi (Persian)** with zero network requests and no database (`has_db: no`, `has_backend: no`). Fictional demo values MUST be isolated in `src/config/site.ts` and `src/data/reviews.ts` with `isPlaceholder: true` so real client values can replace them in one edit.
 
 ```ts
 // src/config/site.ts
 export interface SiteConfig {
   isPlaceholder: true; // Flip/remove when real client copy is supplied
-  businessName: string; // "Stillwater Plumbing"
-  cityState: string; // "Portland, OR"
-  tagline: string;
-  phoneDisplay: string; // "(503) 555-0148" (fictional 555-01xx range)
-  phoneHref: `tel:${string}`; // "tel:+15035550148"
-  email: string; // "hello@stillwaterplumbing.example"
-  emailHref: `mailto:${string}`; // "mailto:hello@stillwaterplumbing.example"
-  hours: string;
-  licenseLabel: string; // "OR CCB #000000 (Demo Placeholder)"
-  addressPlaceholder: string; // "1420 SE Hawthorne Blvd, Portland, OR 97214 (Demo Placeholder)"
+  businessName: string; // Farsi demo name, e.g. "لوله‌کشی آبِ آرام (نسخه نمایشی)"
+  cityRegion: string; // Farsi placeholder service city/region
+  tagline: string; // Farsi hero tagline
+  phoneDisplay: string; // Fictional placeholder phone formatted inside dir="ltr" span
+  phoneHref: `tel:${string}`; // Safe fictional placeholder tel: URI
+  email: string; // "hello@stillwaterplumbing.example" (or localized .example placeholder)
+  emailHref: `mailto:${string}`;
+  hours: string; // Farsi service hours (e.g. "پاسخگویی شبانه‌روزی ۲۴/۷...")
+  licenseLabel: string; // Farsi placeholder license note ("پروانه کسب نمونه")
+  addressPlaceholder: string; // Farsi placeholder address ("آدرس نمایشی")
 }
 
 // src/data/services.ts
@@ -134,12 +140,11 @@ export interface CustomerReview {
    - **`ServiceAreasMap`:** Responsive `<svg viewBox="0 0 800 500">` depicting the Willamette River and Portland neighborhoods (`aria-hidden="true"` for decorative river geometry) with overlaid or embedded accessible interactive `<Link>`/`<button>` controls matching `ServiceArea.mapPin` coordinates, synchronized with a mobile-friendly neighborhood card list below/beside the map. Every interactive pin has `focus-visible` outline and full `aria-label`.
 
 ### 3.5 SEO & JSON-LD Metadata Contract
-- Static `<head>` in `index.html`:
-  - `<title>Stillwater Plumbing | 24/7 Local Plumbing in Portland, OR</title>`
-  - `<meta name="description" ...>`
-  - Open Graph tags (`og:title`, `og:description`, `og:type="website"`, `og:locale="en_US"`).
-  - `<script type="application/ld+json">` containing `@context: "https://schema.org"`, `@type: "Plumber"`, `name`, `telephone`, `email`, `areaServed` (array of Portland neighborhoods), `address` (`PostalAddress`), and `openingHours`.
-- Route-level metadata: `useDocumentTitle` hook updates `document.title` and meta description on `/services/:slug`, `/areas/:slug`, and `*` routes.
+- Static `<head>` in `index.html` (`<html lang="fa" dir="rtl">`):
+  - `<title>` and `<meta name="description">` in Farsi.
+  - Open Graph tags (`og:title`, `og:description`, `og:type="website"`, `og:locale="fa_IR"`).
+  - `<script type="application/ld+json">` containing `@context: "https://schema.org"`, `@type: "Plumber"`, `inLanguage: "fa"`, Farsi `name`, `telephone`, `email`, `areaServed`, `address` (`PostalAddress`), and `openingHours`.
+- Route-level metadata: `useDocumentTitle` hook updates `document.title` (in Farsi) and meta description on `/services/:slug`, `/areas/:slug`, and `*` routes.
 
 ### 3.6 Deployment & Bootstrap Config
 - **`init.sh`:** Populated in M1 after `package.json` is created to run `npm ci`, typecheck, lint, test, and build cleanly.
@@ -185,10 +190,10 @@ export interface CustomerReview {
 
 1. [ ] **Scaffold Vite + React + TypeScript + Tailwind + Vitest project & subpath config** — `package.json`, `tsconfig.json`, `vite.config.ts`, `tailwind.config.ts`, `postcss.config.js`, `eslint.config.js`, `index.html`, `init.sh`, `.github/workflows/deploy.yml` — layer: `frontend` — test: `npm run build && npm run typecheck && npm run lint`
    - *Deps:* Stage 2b (`02-ui/DESIGN.md`) and Stage 3 (`03-test-plan.md`).
-   - *AC:* `vite.config.ts` uses `VITE_BASE_PATH || '/plumbing-spa/'` for build; `index.html` contains SEO meta, Open Graph tags, and `LocalBusiness` (`Plumber`) JSON-LD; `init.sh` runs install/verify cleanly.
-2. [ ] **Author typed domain data, placeholder config, and local hero portrait asset** — `src/config/site.ts`, `src/data/services.ts`, `src/data/areas.ts`, `src/data/reviews.ts`, `src/data/stats.ts`, `src/data/processSteps.ts`, `src/assets/hero-portrait.*` — layer: `frontend` — test: `src/data/__tests__/dataIntegrity.test.ts` (unique slugs, valid cross-references, `isPlaceholder: true` markers)
+   - *AC:* `vite.config.ts` uses `VITE_BASE_PATH || '/plumbing-spa/'` for build; `index.html` sets `<html lang="fa" dir="rtl">`, loads bundled Persian font (`Vazirmatn`), and contains Farsi SEO meta, `og:locale="fa_IR"`, and `LocalBusiness` (`Plumber`) JSON-LD; `init.sh` runs install/verify cleanly.
+2. [ ] **Author typed Farsi domain data, placeholder config, and local hero portrait asset** — `src/config/site.ts`, `src/data/services.ts`, `src/data/areas.ts`, `src/data/reviews.ts`, `src/data/stats.ts`, `src/data/processSteps.ts`, `src/assets/hero-portrait.*` — layer: `frontend` — test: `src/data/__tests__/dataIntegrity.test.ts` (unique slugs, valid cross-references, Farsi copy presence, `isPlaceholder: true` markers)
    - *Deps:* Task 1.
-   - *AC:* All service/area slugs are unique; every `featuredServiceSlugs` entry resolves to a valid service; `siteConfig` uses safe fictional `555-01xx` and `.example` placeholders.
+   - *AC:* All service/area slugs are unique ASCII kebab-case; all UI display strings are Farsi; every `featuredServiceSlugs` entry resolves to a valid service; `siteConfig` uses safe fictional `555-01xx` and `.example` placeholders.
 3. [ ] **Implement `AppErrorBoundary`, `HashRouter` route shell, `SiteLayout`, and sticky `Masthead` with mega-menus & mobile drawer** — `src/App.tsx`, `src/main.tsx`, `src/components/common/AppErrorBoundary.tsx`, `src/components/layout/SiteLayout.tsx`, `src/components/layout/Masthead.tsx`, `src/components/layout/Footer.tsx`, `src/hooks/useDocumentTitle.ts` — layer: `frontend` — test: `src/components/layout/__tests__/Masthead.test.tsx` (mega-menu open/close, Esc handling, item navigation, mobile drawer, `tel:` CTA)
    - *Deps:* Task 2.
    - *AC:* Sticky header renders `"Call now"` `tel:` pill on all viewports; mega-menus navigate to `/services/:slug` and `/areas/:slug` and close on selection/`Escape`.
@@ -201,9 +206,9 @@ export interface CustomerReview {
 6. [ ] **Implement `ServiceDetailPage`, `AreaDetailPage`, and `NotFoundView`** — `src/pages/ServiceDetailPage.tsx`, `src/pages/AreaDetailPage.tsx`, `src/pages/NotFoundView.tsx` — layer: `frontend` — test: `src/pages/__tests__/DetailRoutes.test.tsx`
    - *Deps:* Task 3, Task 5.
    - *AC:* Valid service/area slugs render full scope, coverage, and `tel:`/`mailto:` CTAs plus return links; unknown slugs and invalid routes render `NotFoundView` with link back to `/`.
-7. [ ] **Verify subpath production bundle (`dist/`) and mobile responsiveness (`320px`, `390px`, `768px`, `1280px`)** — `tests/` / verification script — layer: `frontend` — test: `npm run build` + `vite preview --base /plumbing-spa/` asset/JSON-LD check + viewport layout check
+7. [ ] **Verify subpath production bundle (`dist/`) and RTL mobile responsiveness (`320px`, `390px`, `768px`, `1280px`)** — `tests/` / verification script — layer: `frontend` — test: `npm run build` + `vite preview --base /plumbing-spa/` asset/JSON-LD check + RTL (`dir="rtl"`, `lang="fa"`) & viewport layout check
    - *Deps:* Task 6.
-   - *AC:* Zero root-relative `/assets/...` references in `dist/index.html`; JSON-LD and OG tags verified in `dist/index.html`; zero horizontal overflow (`scrollWidth <= innerWidth`) across `320px` and `390px` viewports.
+   - *AC:* Zero root-relative `/assets/...` references in `dist/index.html`; `<html lang="fa" dir="rtl">`, Farsi copy, JSON-LD, and `og:locale="fa_IR"` verified in `dist/index.html`; phone numbers remain `dir="ltr"`-isolated; zero horizontal overflow (`scrollWidth <= innerWidth`) across `320px` and `390px` viewports in RTL.
 
 ## 9. Open Questions
 - [ ] `[PENDING HUMAN DECISION]` **Business Identity & Contact Details (non-blocking for M1 demo):** Confirm when ready to replace the clearly marked fictional **Stillwater Plumbing** placeholder config (`src/config/site.ts`, `src/data/reviews.ts`, `index.html` JSON-LD) with the real client business name, phone number, email, license number, and Portland coverage list before production go-live.
