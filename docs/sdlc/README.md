@@ -8,11 +8,11 @@ has_ui: yes
 has_db: no
 has_backend: no
 has_frontend: yes
-current_stage: "6-qa"
-current_role: qa-engineer
+current_stage: "7-release"
+current_role: release-engineer
 status: approved
-active_handoff: docs/sdlc/handoffs/M1-07-to-release-engineer.md
-next_role: release-engineer
+active_handoff: docs/sdlc/handoffs/M1-08-to-tech-lead.md
+next_role: tech-lead
 milestone: M1
 ---
 
@@ -34,4 +34,5 @@ milestone: M1
   - [05-code-review.md](./milestones/M1/05-code-review.md)
   - [05-ui-review.md](./milestones/M1/05-ui-review.md)
   - [06-qa-report.md](./milestones/M1/06-qa-report.md)
-- **Active Handoff:** [M1-07-to-release-engineer.md](./handoffs/M1-07-to-release-engineer.md)
+  - [07-release-runbook.md](./milestones/M1/07-release-runbook.md)
+- **Active Handoff:** [M1-08-to-tech-lead.md](./handoffs/M1-08-to-tech-lead.md)
