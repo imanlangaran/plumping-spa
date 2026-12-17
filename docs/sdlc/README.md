@@ -8,11 +8,11 @@ has_ui: yes
 has_db: no
 has_backend: no
 has_frontend: yes
-current_stage: "5c-ui-review"
-current_role: ui-designer
+current_stage: "6-qa"
+current_role: qa-engineer
 status: approved
-active_handoff: docs/sdlc/handoffs/M1-06-to-qa-engineer.md
-next_role: qa-engineer
+active_handoff: docs/sdlc/handoffs/M1-07-to-release-engineer.md
+next_role: release-engineer
 milestone: M1
 ---
 
@@ -29,8 +29,9 @@ milestone: M1
   - [02-ui/DESIGN.md](./02-ui/DESIGN.md)
   - [02-ui/prototype/index.html](./02-ui/prototype/index.html)
 - **Test Plan:** [03-test-plan.md](./03-test-plan.md)
-- **Milestone M1 Reports:**
+- **Milestone `M1` Reports:**
   - [M1-04c-impl-report.md](./milestones/M1/M1-04c-impl-report.md)
   - [05-code-review.md](./milestones/M1/05-code-review.md)
   - [05-ui-review.md](./milestones/M1/05-ui-review.md)
-- **Active Handoff:** [M1-06-to-qa-engineer.md](./handoffs/M1-06-to-qa-engineer.md)
+  - [06-qa-report.md](./milestones/M1/06-qa-report.md)
+- **Active Handoff:** [M1-07-to-release-engineer.md](./handoffs/M1-07-to-release-engineer.md)
