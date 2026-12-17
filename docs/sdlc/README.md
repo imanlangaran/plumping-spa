@@ -8,11 +8,11 @@ has_ui: yes
 has_db: no
 has_backend: no
 has_frontend: yes
-current_stage: "7-release"
-current_role: release-engineer
-status: approved
-active_handoff: docs/sdlc/handoffs/M1-08-to-tech-lead.md
-next_role: tech-lead
+current_stage: "8-closeout"
+current_role: tech-lead
+status: completed
+active_handoff: none
+next_role: none
 milestone: M1
 ---
 
