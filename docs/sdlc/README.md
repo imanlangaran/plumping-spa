@@ -8,11 +8,11 @@ has_ui: yes
 has_db: no
 has_backend: no
 has_frontend: yes
-current_stage: "3-test-plan"
-current_role: qa-engineer
-status: approved
-active_handoff: docs/sdlc/handoffs/M1-04c-to-frontend-implementer.md
-next_role: frontend-implementer
+current_stage: "8-closeout"
+current_role: tech-lead
+status: completed
+active_handoff: none
+next_role: none
 milestone: M1
 ---
 
@@ -29,4 +29,10 @@ milestone: M1
   - [02-ui/DESIGN.md](./02-ui/DESIGN.md)
   - [02-ui/prototype/index.html](./02-ui/prototype/index.html)
 - **Test Plan:** [03-test-plan.md](./03-test-plan.md)
-- **Active Handoff:** [M1-04c-to-frontend-implementer.md](./handoffs/M1-04c-to-frontend-implementer.md)
+- **Milestone `M1` Reports:**
+  - [M1-04c-impl-report.md](./milestones/M1/M1-04c-impl-report.md)
+  - [05-code-review.md](./milestones/M1/05-code-review.md)
+  - [05-ui-review.md](./milestones/M1/05-ui-review.md)
+  - [06-qa-report.md](./milestones/M1/06-qa-report.md)
+  - [07-release-runbook.md](./milestones/M1/07-release-runbook.md)
+- **Active Handoff:** [M1-08-to-tech-lead.md](./handoffs/M1-08-to-tech-lead.md)
