@@ -30,12 +30,12 @@ export function AreaDetailPage() {
   return (
     <>
       <section className="bg-primary text-on-primary py-9 md:py-12">
-        <div className="mx-auto max-w-[1120px] px-4 md:px-8">
+        <div className="mx-auto max-w-[1200px] px-4 md:px-8">
           <Link
             to="/"
             className="inline-flex items-center gap-2 min-h-[44px] text-on-hero-muted hover:text-on-primary font-semibold text-sm mb-3"
           >
-            <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
+            <ArrowLeft className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
             <span>بازگشت به صفحه اصلی</span>
           </Link>
 
@@ -72,7 +72,7 @@ export function AreaDetailPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1120px] px-4 md:px-8 py-10 md:py-14 grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+      <section className="mx-auto max-w-[1200px] px-4 md:px-8 py-10 md:py-14 grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
         <div className="rounded-lg border border-border bg-surface-card p-6 space-y-4">
           <h2 className="text-lg font-bold text-primary">جزئیات پوشش و زمان حضور</h2>
           <p className="text-sm text-on-surface">
@@ -110,7 +110,10 @@ export function AreaDetailPage() {
                 className="flex items-center justify-between gap-3 px-3.5 py-2.5 min-h-[44px] rounded-md bg-surface border border-border hover:border-primary text-sm font-semibold text-on-surface transition-colors"
               >
                 <span>{service.name}</span>
-                <ArrowLeft className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
+                <ArrowRight
+                  className="w-4 h-4 text-primary shrink-0 rtl:rotate-180"
+                  aria-hidden="true"
+                />
               </Link>
             ))}
           </div>

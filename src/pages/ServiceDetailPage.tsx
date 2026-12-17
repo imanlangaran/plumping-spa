@@ -1,5 +1,5 @@
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, Mail, PhoneCall } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Mail, PhoneCall } from 'lucide-react';
 import { siteConfig } from '../config/site';
 import { getServiceBySlug } from '../data/services';
 import { getAreaBySlug } from '../data/areas';
@@ -29,12 +29,12 @@ export function ServiceDetailPage() {
   return (
     <>
       <section className="bg-primary text-on-primary py-9 md:py-12">
-        <div className="mx-auto max-w-[1120px] px-4 md:px-8">
+        <div className="mx-auto max-w-[1200px] px-4 md:px-8">
           <Link
             to="/"
             className="inline-flex items-center gap-2 min-h-[44px] text-on-hero-muted hover:text-on-primary font-semibold text-sm mb-3"
           >
-            <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
+            <ArrowLeft className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
             <span>بازگشت به صفحه اصلی</span>
           </Link>
 
@@ -82,7 +82,7 @@ export function ServiceDetailPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1120px] px-4 md:px-8 py-10 md:py-14 grid grid-cols-1 md:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] gap-6 items-start">
+      <section className="mx-auto max-w-[1200px] px-4 md:px-8 py-10 md:py-14 grid grid-cols-1 md:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] gap-6 items-start">
         <div className="space-y-5">
           <div className="rounded-lg border border-border bg-surface-card p-6">
             <h2 className="text-lg font-bold text-primary mb-3">موارد شامل این خدمت</h2>

@@ -39,7 +39,7 @@ export const areas: ServiceArea[] = [
     zipCodes: ['97209', '97210'],
     arrivalWindow: '۳۰ تا ۴۵ دقیقه',
     landmarks: ['پارک جیمیسون', 'خیابان ۲۳ شمال‌غرب', 'ایستگاه یونیون'],
-    mapPin: { x: 265, y: 175 },
+    mapPin: { x: 255, y: 195 },
     featuredServiceSlugs: ['emergency-leak', 'fixture-installation', 'sewer-line-inspection'],
   },
   {
@@ -81,7 +81,7 @@ export const areas: ServiceArea[] = [
     zipCodes: ['97203'],
     arrivalWindow: '۴۰ تا ۶۰ دقیقه',
     landmarks: ['پل سنت‌جانز', 'پارک کاتدرال', 'خیابان لمبارد'],
-    mapPin: { x: 205, y: 95 },
+    mapPin: { x: 195, y: 75 },
     featuredServiceSlugs: ['emergency-leak', 'fixture-installation', 'water-heater-repair'],
   },
   {
@@ -95,7 +95,7 @@ export const areas: ServiceArea[] = [
     zipCodes: ['97239', '97219'],
     arrivalWindow: '۳۵ تا ۵۵ دقیقه',
     landmarks: ['هیلزدیل', 'تایرون کریک', 'مارکوام هیل'],
-    mapPin: { x: 255, y: 345 },
+    mapPin: { x: 245, y: 355 },
     featuredServiceSlugs: ['pipe-repiping', 'emergency-leak', 'fixture-installation'],
   },
 ];

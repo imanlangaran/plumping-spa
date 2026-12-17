@@ -8,11 +8,11 @@ has_ui: yes
 has_db: no
 has_backend: no
 has_frontend: yes
-current_stage: "4c-frontend-fix"
-current_role: code-reviewer
-status: changes_requested
-active_handoff: docs/sdlc/handoffs/M1-fix-r1-to-frontend-implementer.md
-next_role: frontend-implementer
+current_stage: "5a-code-review"
+current_role: frontend-implementer
+status: approved
+active_handoff: docs/sdlc/handoffs/M1-05a-to-code-reviewer.md
+next_role: code-reviewer
 milestone: M1
 ---
 

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import heroPortrait from '../../assets/hero-portrait.svg';
 import { emitTelemetry } from '../../utils/telemetry';
 
@@ -25,7 +25,6 @@ const FRAGMENT_SHADER_SOURCE = `
   precision mediump float;
   varying vec2 v_uv;
   uniform sampler2D u_texture;
-  uniform float u_time;
   uniform vec3 u_ripples[4];
 
   void main() {
@@ -34,16 +33,14 @@ const FRAGMENT_SHADER_SOURCE = `
 
     for (int i = 0; i < 4; i++) {
       vec3 ripple = u_ripples[i];
-      if (ripple.z > 0.0) {
-        float age = (u_time - ripple.z) / 950.0;
-        if (age >= 0.0 && age < 1.0) {
-          vec2 delta = uv - ripple.xy;
-          float dist = length(delta);
-          float wave = sin(dist * 48.0 - age * 14.0);
-          float envelope = (1.0 - age) * exp(-dist * 7.5);
-          if (dist > 0.0001) {
-            totalOffset += normalize(delta) * wave * envelope * 0.012;
-          }
+      float age = ripple.z;
+      if (age > 0.0 && age < 1.0) {
+        vec2 delta = uv - ripple.xy;
+        float dist = length(delta);
+        float wave = sin(dist * 48.0 - age * 14.0);
+        float envelope = (1.0 - age) * exp(-dist * 7.5);
+        if (dist > 0.0001) {
+          totalOffset += normalize(delta) * wave * envelope * 0.012;
         }
       }
     }
@@ -82,8 +79,45 @@ export function WaterRipplePortrait() {
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const imgRef = useRef<HTMLImageElement | null>(null);
+  const glRef = useRef<WebGLRenderingContext | null>(null);
+  const textureRef = useRef<WebGLTexture | null>(null);
+  const texUploadedRef = useRef<boolean>(false);
   const ripplesRef = useRef<Ripple[]>([]);
   const rafIdRef = useRef<number | null>(null);
+
+  const uploadTextureIfReady = useCallback(() => {
+    const glCtx = glRef.current;
+    const texture = textureRef.current;
+    const img = imgRef.current;
+    if (!glCtx || !texture || !img || texUploadedRef.current) {
+      return;
+    }
+    if (!imageReady && !(img.complete && img.naturalWidth > 0)) {
+      return;
+    }
+
+    try {
+      glCtx.bindTexture(glCtx.TEXTURE_2D, texture);
+      glCtx.texImage2D(
+        glCtx.TEXTURE_2D,
+        0,
+        glCtx.RGBA,
+        glCtx.RGBA,
+        glCtx.UNSIGNED_BYTE,
+        img,
+      );
+      texUploadedRef.current = true;
+    } catch {
+      texUploadedRef.current = false;
+      emitTelemetry({
+        event: 'webgl_texture_error',
+        component: 'WaterRipplePortrait',
+        webglSupported: false,
+        reducedMotion,
+      });
+      setWebglAvailable(false);
+    }
+  }, [imageReady, reducedMotion]);
 
   useEffect(() => {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
@@ -105,6 +139,12 @@ export function WaterRipplePortrait() {
       setImageReady(true);
     }
   }, []);
+
+  useEffect(() => {
+    if (imageReady) {
+      uploadTextureIfReady();
+    }
+  }, [imageReady, uploadTextureIfReady]);
 
   useEffect(() => {
     if (reducedMotion || !webglAvailable) {
@@ -142,6 +182,12 @@ export function WaterRipplePortrait() {
     if (!vertShader || !fragShader) {
       if (vertShader) glCtx.deleteShader(vertShader);
       if (fragShader) glCtx.deleteShader(fragShader);
+      emitTelemetry({
+        event: 'webgl_shader_error',
+        component: 'WaterRipplePortrait',
+        webglSupported: false,
+        reducedMotion,
+      });
       setWebglAvailable(false);
       return;
     }
@@ -150,6 +196,12 @@ export function WaterRipplePortrait() {
     if (!program) {
       glCtx.deleteShader(vertShader);
       glCtx.deleteShader(fragShader);
+      emitTelemetry({
+        event: 'webgl_shader_error',
+        component: 'WaterRipplePortrait',
+        webglSupported: false,
+        reducedMotion,
+      });
       setWebglAvailable(false);
       return;
     }
@@ -162,6 +214,12 @@ export function WaterRipplePortrait() {
       glCtx.deleteProgram(program);
       glCtx.deleteShader(vertShader);
       glCtx.deleteShader(fragShader);
+      emitTelemetry({
+        event: 'webgl_shader_error',
+        component: 'WaterRipplePortrait',
+        webglSupported: false,
+        reducedMotion,
+      });
       setWebglAvailable(false);
       return;
     }
@@ -175,7 +233,6 @@ export function WaterRipplePortrait() {
     );
 
     const posLoc = glCtx.getAttribLocation(program, 'a_position');
-    const timeLoc = glCtx.getUniformLocation(program, 'u_time');
     const ripplesLoc = glCtx.getUniformLocation(program, 'u_ripples');
     const texLoc = glCtx.getUniformLocation(program, 'u_texture');
 
@@ -186,20 +243,10 @@ export function WaterRipplePortrait() {
     glCtx.texParameteri(glCtx.TEXTURE_2D, glCtx.TEXTURE_MIN_FILTER, glCtx.LINEAR);
     glCtx.texParameteri(glCtx.TEXTURE_2D, glCtx.TEXTURE_MAG_FILTER, glCtx.LINEAR);
 
-    if (imageReady && imgRef.current) {
-      try {
-        glCtx.texImage2D(
-          glCtx.TEXTURE_2D,
-          0,
-          glCtx.RGBA,
-          glCtx.RGBA,
-          glCtx.UNSIGNED_BYTE,
-          imgRef.current,
-        );
-      } catch {
-        // Ignore texture upload errors in headless/jsdom environments
-      }
-    }
+    glRef.current = glCtx;
+    textureRef.current = texture;
+    texUploadedRef.current = false;
+    uploadTextureIfReady();
 
     let disposed = false;
 
@@ -211,6 +258,9 @@ export function WaterRipplePortrait() {
         rafIdRef.current = null;
       }
       ripplesRef.current = [];
+      texUploadedRef.current = false;
+      glRef.current = null;
+      textureRef.current = null;
       glCtx.deleteTexture(texture);
       glCtx.deleteBuffer(buffer);
       glCtx.deleteProgram(program);
@@ -220,6 +270,10 @@ export function WaterRipplePortrait() {
 
     const renderFrame = (now: number) => {
       if (disposed) return;
+      if (!texUploadedRef.current) {
+        rafIdRef.current = null;
+        return;
+      }
 
       const active = ripplesRef.current.filter(
         (r) => now - r.startTime < RIPPLE_DURATION_MS,
@@ -245,13 +299,16 @@ export function WaterRipplePortrait() {
       for (let i = 0; i < MAX_RIPPLES; i++) {
         const r = active[i];
         if (r) {
+          const normalizedAge = Math.min(
+            0.999,
+            Math.max(0.001, (now - r.startTime) / RIPPLE_DURATION_MS),
+          );
           packed[i * 3] = r.x;
           packed[i * 3 + 1] = r.y;
-          packed[i * 3 + 2] = r.startTime;
+          packed[i * 3 + 2] = normalizedAge;
         }
       }
 
-      if (timeLoc) glCtx.uniform1f(timeLoc, now);
       if (ripplesLoc) glCtx.uniform3fv(ripplesLoc, packed);
       if (texLoc) glCtx.uniform1i(texLoc, 0);
 
@@ -265,7 +322,7 @@ export function WaterRipplePortrait() {
     };
 
     const handlePointer = (event: PointerEvent) => {
-      if (disposed) return;
+      if (disposed || !texUploadedRef.current) return;
       const rect = canvas.getBoundingClientRect();
       const width = rect.width || 1;
       const height = rect.height || 1;
@@ -305,7 +362,7 @@ export function WaterRipplePortrait() {
       canvas.removeEventListener('webglcontextlost', handleContextLost);
       cleanupResources();
     };
-  }, [reducedMotion, webglAvailable, imageReady]);
+  }, [reducedMotion, webglAvailable, uploadTextureIfReady]);
 
   const showCanvas = !reducedMotion && webglAvailable;
 

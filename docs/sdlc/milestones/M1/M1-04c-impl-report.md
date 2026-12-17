@@ -54,6 +54,12 @@
 |---|---|---|
 | TypeScript strict check | `npm run typecheck` | Pass (`0` errors) |
 | ESLint (`typescript-eslint`, `react-hooks`, `jsx-a11y`) | `npm run lint` | Pass (`0` errors, `0` warnings) |
-| Unit & Component Tests (`T-01`–`T-14`) | `npm test` | Pass (`9` test files, `18` tests passed) |
-| Production Subpath Build | `npm run build` | Pass (`dist/index.html` `2.71 kB`, CSS `28.96 kB`, JS `238.00 kB` / gzip `73.24 kB`; all assets prefixed `/plumbing-spa/`) |
+| Unit & Component Tests (`T-01`–`T-14` + Stage 5a `[M1]` regressions) | `npm test` | Pass (`9` test files, `20` tests passed) |
+| Production Subpath Build | `npm run build` | Pass (`dist/index.html` `2.71 kB`, CSS `28.93 kB`, JS `238.62 kB` / gzip `73.41 kB`; all assets prefixed `/plumbing-spa/`) |
 | Physical RTL class grep | `rg -n '\b(ml\|mr\|pl\|pr\|left\|right)-[0-9]' src/` | Pass (`NO_PHYSICAL_RTL_CLASSES`) |
+
+## 5. Stage 5a Fix Round 1 (`M1-fix-r1`) Resolutions
+
+- **`[M1]` (`src/components/home/WaterRipplePortrait.tsx`):** Removed `u_time` from `FRAGMENT_SHADER_SOURCE` and packed normalized `[0.001, 0.999]` ripple age in `u_ripples` so `mediump float` never overflows on mobile GPUs after `65.5s`. Added `texUploadedRef` gating so `drawArrays` never runs before `texImage2D` succeeds, decoupled texture upload from shader compilation, and emitted `webgl_texture_error` / `webgl_shader_error` telemetry on failures (`[m4]`). Added 2 regression tests in `WaterRipplePortrait.test.tsx`.
+- **`[M2]` (`src/components/layout/Masthead.tsx`):** Replaced `shrink-0` with `min-w-0` on the brand `<Link>` so `<span className="truncate">` shrinks cleanly at `320px` without pushing or clipping `"تماس فوری"` or the mobile drawer toggle.
+- **`[m1]`–`[m3]`, `[n1]`:** Honored `prefers-reduced-motion` + unmount timer cleanup in `handleHowItWorksClick`, adjusted adjacent SVG map pin spacing (`src/data/areas.ts`), standardized RTL directional arrows (`ArrowLeft`/`ArrowRight` + `rtl:rotate-180`), and aligned detail page containers to `max-w-[1200px]`.

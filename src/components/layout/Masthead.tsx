@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowLeft, ChevronDown, Droplet, Mail, Menu, PhoneCall, X } from 'lucide-react';
+import { ArrowRight, ChevronDown, Droplet, Mail, Menu, PhoneCall, X } from 'lucide-react';
 import { siteConfig } from '../../config/site';
 import { services } from '../../data/services';
 import { areas } from '../../data/areas';
@@ -14,6 +14,7 @@ export function Masthead() {
   const areasBtnRef = useRef<HTMLButtonElement | null>(null);
   const mobileBtnRef = useRef<HTMLButtonElement | null>(null);
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const scrollTimerRef = useRef<number | null>(null);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -66,19 +67,36 @@ export function Masthead() {
   }, [activeMenu]);
 
   useEffect(() => {
+    return () => {
+      if (scrollTimerRef.current !== null) {
+        window.clearTimeout(scrollTimerRef.current);
+      }
+    };
+  }, []);
+
+  useEffect(() => {
     setActiveMenu(null);
   }, [location.pathname, location.hash]);
 
   const handleHowItWorksClick = () => {
     closeMenu(false);
+    const reduced =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const behavior: ScrollBehavior = reduced ? 'auto' : 'smooth';
+
     if (location.pathname !== '/') {
       navigate('/');
-      window.setTimeout(() => {
-        document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' });
+      if (scrollTimerRef.current !== null) {
+        window.clearTimeout(scrollTimerRef.current);
+      }
+      scrollTimerRef.current = window.setTimeout(() => {
+        document.getElementById('how-it-works')?.scrollIntoView({ behavior });
       }, 60);
       return;
     }
-    document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('how-it-works')?.scrollIntoView({ behavior });
   };
 
   return (
@@ -89,7 +107,7 @@ export function Masthead() {
       <div className="mx-auto max-w-[1200px] px-4 md:px-8 flex items-center justify-between gap-2 min-h-[68px]">
         <Link
           to="/"
-          className="inline-flex items-center gap-2.5 min-h-[44px] font-extrabold text-base text-primary shrink-0 rounded-md"
+          className="inline-flex items-center gap-2.5 min-h-[44px] font-extrabold text-base text-primary min-w-0 rounded-md"
           aria-label={`صفحه اصلی ${siteConfig.businessName}`}
         >
           <span
@@ -244,7 +262,10 @@ export function Masthead() {
                   className="flex items-center justify-between px-3 py-2.5 min-h-[44px] rounded-md bg-surface border border-border text-sm font-semibold text-on-surface hover:border-primary"
                 >
                   <span>{service.name}</span>
-                  <ArrowLeft className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
+                  <ArrowRight
+                    className="w-4 h-4 text-primary shrink-0 rtl:rotate-180"
+                    aria-hidden="true"
+                  />
                 </Link>
               ))}
             </div>
@@ -261,7 +282,10 @@ export function Masthead() {
                   className="flex items-center justify-between px-3 py-2.5 min-h-[44px] rounded-md bg-surface border border-border text-sm font-semibold text-on-surface hover:border-primary"
                 >
                   <span>{area.name}</span>
-                  <ArrowLeft className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
+                  <ArrowRight
+                    className="w-4 h-4 text-primary shrink-0 rtl:rotate-180"
+                    aria-hidden="true"
+                  />
                 </Link>
               ))}
             </div>

@@ -158,4 +158,69 @@ describe('T-05, T-06, T-07: WaterRipplePortrait WebGL1 & fallbacks', () => {
     expect(view.container.querySelector('canvas')).toBeNull();
     expect(mqControl).toBeDefined();
   });
+
+  it('packs normalized [0, 1) ripple ages even under large performance.now() timestamps', () => {
+    mockMatchMedia(false);
+    const mockGl = createMockWebGLContext();
+    getContextSpy = vi
+      .spyOn(HTMLCanvasElement.prototype, 'getContext')
+      .mockReturnValue(mockGl as unknown as RenderingContext);
+
+    const perfNowSpy = vi.spyOn(performance, 'now').mockReturnValue(1_000_000);
+    const rafCallbacks: FrameRequestCallback[] = [];
+    const rafSpy = vi
+      .spyOn(window, 'requestAnimationFrame')
+      .mockImplementation((cb) => {
+        rafCallbacks.push(cb);
+        return rafCallbacks.length;
+      });
+
+    const { container } = render(<WaterRipplePortrait />);
+    const img = screen.getByRole('img');
+    fireEvent.load(img);
+
+    const canvas = container.querySelector('canvas');
+    expect(canvas).not.toBeNull();
+
+    fireEvent.pointerMove(canvas!, { clientX: 40, clientY: 60 });
+    expect(rafCallbacks.length).toBeGreaterThan(0);
+
+    act(() => {
+      rafCallbacks[0](1_000_190);
+    });
+
+    const uniformCalls = (mockGl.uniform3fv as ReturnType<typeof vi.fn>).mock.calls;
+    expect(uniformCalls.length).toBeGreaterThan(0);
+    const packedRipples = uniformCalls[0][1] as Float32Array;
+    expect(packedRipples[2]).toBeGreaterThan(0);
+    expect(packedRipples[2]).toBeLessThan(1);
+
+    perfNowSpy.mockRestore();
+    rafSpy.mockRestore();
+  });
+
+  it('falls back cleanly to static img when texImage2D throws', () => {
+    mockMatchMedia(false);
+    const mockGl = createMockWebGLContext();
+    (mockGl.texImage2D as ReturnType<typeof vi.fn>).mockImplementation(() => {
+      throw new Error('Texture upload failed');
+    });
+    getContextSpy = vi
+      .spyOn(HTMLCanvasElement.prototype, 'getContext')
+      .mockReturnValue(mockGl as unknown as RenderingContext);
+
+    const consoleInfoSpy = vi.spyOn(console, 'info').mockImplementation(() => {});
+
+    const { container } = render(<WaterRipplePortrait />);
+    fireEvent.load(screen.getByRole('img'));
+
+    expect(container.querySelector('canvas')).toBeNull();
+    expect(screen.getByRole('img')).toBeInTheDocument();
+    expect(consoleInfoSpy).toHaveBeenCalledWith(
+      '[plumbing-spa:telemetry]',
+      expect.stringContaining('webgl_texture_error'),
+    );
+
+    consoleInfoSpy.mockRestore();
+  });
 });
