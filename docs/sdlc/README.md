@@ -8,11 +8,11 @@ has_ui: yes
 has_db: no
 has_backend: no
 has_frontend: yes
-current_stage: "2a-arch"
-current_role: architect
+current_stage: "2b-ui"
+current_role: ui-designer
 status: approved
-active_handoff: docs/sdlc/handoffs/02b-to-ui-designer.md
-next_role: ui-designer
+active_handoff: docs/sdlc/handoffs/03-to-qa-engineer.md
+next_role: qa-engineer
 milestone: M1
 ---
 
@@ -24,4 +24,8 @@ milestone: M1
 - **ADRs:**
   - [0001-github-pages-subpath-routing.md](./02-adr/0001-github-pages-subpath-routing.md)
   - [0002-custom-webgl-shader-and-fallback.md](./02-adr/0002-custom-webgl-shader-and-fallback.md)
-- **Active Handoff:** [02b-to-ui-designer.md](./handoffs/02b-to-ui-designer.md)
+- **UI Spec & Prototype:**
+  - [02-ui/README.md](./02-ui/README.md)
+  - [02-ui/DESIGN.md](./02-ui/DESIGN.md)
+  - [02-ui/prototype/index.html](./02-ui/prototype/index.html)
+- **Active Handoff:** [03-to-qa-engineer.md](./handoffs/03-to-qa-engineer.md)

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جزئیات محله | لوله‌کشی آبِ آرام (پیش‌نمونه)</title>
+  <style>
+    :root {
+      --color-primary: #163C36;
+      --color-on-primary: #FFFFFF;
+      --color-primary-deep: #0F2925;
+      --color-accent: #F2B63D;
+      --color-on-accent: #0F2925;
+      --color-surface: #F7F9F8;
+      --color-surface-card: #FFFFFF;
+      --color-surface-tint: #EBF1EE;
+      --color-on-surface: #102622;
+      --color-on-surface-muted: #415954;
+      --color-on-hero-muted: #DCE9E4;
+      --color-border: #C9D8D3;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background: var(--color-surface);
+      color: var(--color-on-surface);
+      font-family: "Vazirmatn", "Vazir", "Segoe UI", Tahoma, sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+    .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+    .rtl-flip { display: inline-block; transform: scaleX(-1); }
+    .container { width: 100%; max-width: 1120px; margin-inline: auto; padding-inline: 16px; }
+    @media (min-width: 768px) { .container { padding-inline: 32px; } }
+    .masthead {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--color-surface-card);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .masthead-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 68px;
+    }
+    .brand { font-weight: 800; color: var(--color-primary); min-height: 44px; display: inline-flex; align-items: center; }
+    .call-pill {
+      background: var(--color-accent);
+      color: var(--color-on-accent);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 16px;
+      min-height: 44px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .hero-banner {
+      background: var(--color-primary);
+      color: var(--color-on-primary);
+      padding-block: 36px 44px;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      color: var(--color-on-hero-muted);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .hero-banner h1 { margin: 0 0 12px; font-size: clamp(24px, 4vw, 34px); }
+    .hero-banner p { margin: 0 0 20px; color: var(--color-on-hero-muted); max-width: 65ch; }
+    .content-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      padding-block: 40px 56px;
+    }
+    @media (min-width: 840px) {
+      .content-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .card {
+      background: var(--color-surface-card);
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 19px; color: var(--color-primary); }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      background: var(--color-surface-tint);
+      border: 1px solid var(--color-border);
+      border-radius: 9999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .service-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      min-height: 44px;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      font-weight: 600;
+    }
+    .footer {
+      background: var(--color-primary-deep);
+      color: var(--color-on-hero-muted);
+      padding-block: 24px;
+      text-align: center;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="brand" href="./index.html">لوله‌کشی آبِ آرام</a>
+      <a class="call-pill" href="tel:+15035550148">تماس فوری <span class="ltr">(503) 555-0148</span></a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero-banner">
+      <div class="container">
+        <a class="back-link" href="./index.html#areas">
+          <span class="rtl-flip" aria-hidden="true">➜</span>
+          <span>بازگشت به نقشه محله‌ها</span>
+        </a>
+        <h1 id="area-title">هاوثورن و جنوب‌شرق (SE Hawthorne)</h1>
+        <p id="area-desc">پوشش کامل ساختمان‌های مسکونی و واحدهای تجاری محلی در شرق رودخانه ویلامت.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:12px;">
+          <a class="call-pill" href="tel:+15035550148">تماس فوری <span class="ltr">(503) 555-0148</span></a>
+          <a class="back-link" style="margin:0; border:1px solid #2A5850; border-radius:9999px; padding:10px 18px; background:#0F2925;" href="mailto:hello@stillwaterplumbing.example">ارسال ایمیل</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container content-grid">
+      <div class="card">
+        <h2>جزئیات پوشش و زمان حضور</h2>
+        <p id="area-arrival"><strong>میانگین زمان رسیدن تکنسین:</strong> ۲۵ تا ۴۰ دقیقه</p>
+        <p><strong>کدهای پستی تحت پوشش:</strong> <span class="ltr" id="area-zips">97214, 97215</span></p>
+        <h3 style="font-size:15px; margin:16px 0 8px;">نقاط شاخص نزدیک:</h3>
+        <div class="chip-row" id="area-landmarks"></div>
+      </div>
+
+      <div class="card">
+        <h2>خدمات پرتقاضا در این محله</h2>
+        <div style="display:grid; gap:10px;">
+          <a class="service-link" href="./service-detail.html#emergency-leak"><span>رفع ترکیدگی و نشت اضطراری</span><span class="rtl-flip" aria-hidden="true">➜</span></a>
+          <a class="service-link" href="./service-detail.html#drain-cleaning"><span>لوله‌بازکنی و شست‌وشوی پرفشار</span><span class="rtl-flip" aria-hidden="true">➜</span></a>
+          <a class="service-link" href="./service-detail.html#water-heater-repair"><span>تعمیر و تعویض آبگرمکن</span><span class="rtl-flip" aria-hidden="true">➜</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    نسخه نمایشی لوله‌کشی آبِ آرام — اطلاعات تماس <span class="ltr">(503) 555-0148</span> و <span class="ltr">hello@stillwaterplumbing.example</span> نمونه هستند.
+  </footer>
+
+  <script>
+    (function () {
+      const AREAS = {
+        'hawthorne-se': {
+          title: 'هاوثورن و جنوب‌شرق (SE Hawthorne)',
+          desc: 'پوشش کامل خانه‌های تاریخی و آپارتمان‌های شرق رودخانه ویلامت با تجهیزات آماده در خودروی سیار.',
+          arrival: '۲۵ تا ۴۰ دقیقه',
+          zips: '97214, 97215',
+          landmarks: ['بلوار هاوثورن', 'پارک لورل‌هرست', 'خیابان دیویژن']
+        },
+        'pearl-nw': {
+          title: 'پِرل دیستریکت و شمال‌غرب (NW Pearl)',
+          desc: 'خدمات تخصصی برای برج‌های مسکونی، واحدهای اداری و ساختمان‌های نوساز غرب ویلامت.',
+          arrival: '۳۰ تا ۴۵ دقیقه',
+          zips: '97209, 97210',
+          landmarks: ['پارک جیمیسون', 'خیابان ۲۳ شمال‌غرب', 'ایستگاه یونیون']
+        },
+        'alberta-ne': {
+          title: 'آلبرتا و شمال‌شرق (NE Alberta)',
+          desc: 'اعزام سریع تکنسین برای نوسازی لوله، تعمیر آبگرمکن و رفع گرفتگی ریشه درختان.',
+          arrival: '۳۰ تا ۵۰ دقیقه',
+          zips: '97211, 97212',
+          landmarks: ['خیابان هنر آلبرتا', 'پارک آلبرتا', 'خیابان میسیسیپی']
+        },
+        'sellwood-se': {
+          title: 'سِل‌وود و مورلند (SE Sellwood)',
+          desc: 'سرویس ویژه خانه‌های ویلایی جنوب‌شرق پورتلند همراه با بازرسی دوربین فاضلاب.',
+          arrival: '۳۵ تا ۵۰ دقیقه',
+          zips: '97202',
+          landmarks: ['پل سِل‌وود', 'پارک اوکس باتم', 'مورلند']
+        },
+        'st-johns-north': {
+          title: 'سنت‌جانز و شمال پورتلند (North St. Johns)',
+          desc: 'پاسخگویی سریع در شبه‌جزیره شمالی پورتلند برای تعمیرات اضطراری و شیرآلات.',
+          arrival: '۴۰ تا ۶۰ دقیقه',
+          zips: '97203',
+          landmarks: ['پل سنت‌جانز', 'پارک کاتدرال', 'خیابان لمبارد']
+        },
+        'hillsdale-sw': {
+          title: 'هیلزدیل و جنوب‌غرب (SW Hillsdale)',
+          desc: 'خدمات لوله‌کشی برای خانه‌های شیب‌دار جنوب‌غرب، تنظیم فشار آب و تعمیر پمپ.',
+          arrival: '۳۵ تا ۵۵ دقیقه',
+          zips: '97239, 97219',
+          landmarks: ['هیلزدیل', 'تایرون کریک', 'مارکوام هیل']
+        }
+      };
+
+      const slug = window.location.hash.replace(/^#\/?/, '') || 'hawthorne-se';
+      const area = AREAS[slug];
+      if (!area) {
+        window.location.replace('./not-found.html');
+        return;
+      }
+
+      document.title = area.title + ' | لوله‌کشی آبِ آرام';
+      document.getElementById('area-title').textContent = area.title;
+      document.getElementById('area-desc').textContent = area.desc;
+      document.getElementById('area-arrival').innerHTML = '<strong>میانگین زمان رسیدن تکنسین:</strong> ' + area.arrival;
+      document.getElementById('area-zips').textContent = area.zips;
+
+      const landmarksEl = document.getElementById('area-landmarks');
+      area.landmarks.forEach((name) => {
+        const span = document.createElement('span');
+        span.className = 'chip';
+        span.textContent = name;
+        landmarksEl.appendChild(span);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صفحه یافت نشد | لوله‌کشی آبِ آرام (پیش‌نمونه)</title>
+  <style>
+    :root {
+      --color-primary: #163C36;
+      --color-on-primary: #FFFFFF;
+      --color-primary-deep: #0F2925;
+      --color-accent: #F2B63D;
+      --color-on-accent: #0F2925;
+      --color-surface: #F7F9F8;
+      --color-surface-card: #FFFFFF;
+      --color-on-surface: #102622;
+      --color-on-surface-muted: #415954;
+      --color-border: #C9D8D3;
+      --color-error-surface: #FEF3F2;
+      --color-on-error-surface: #912018;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background: var(--color-surface);
+      color: var(--color-on-surface);
+      font-family: "Vazirmatn", "Vazir", "Segoe UI", Tahoma, sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+    .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+    .wrap {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+    }
+    .panel {
+      max-width: 560px;
+      width: 100%;
+      background: var(--color-surface-card);
+      border: 1px solid var(--color-border);
+      border-radius: 24px;
+      padding: 32px 24px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--color-error-surface);
+      color: var(--color-on-error-surface);
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    h1 { margin: 0 0 12px; font-size: clamp(22px, 4vw, 30px); color: var(--color-primary); }
+    p { margin: 0 0 24px; color: var(--color-on-surface-muted); }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .btn-primary {
+      background: var(--color-primary);
+      color: var(--color-on-primary);
+      padding: 10px 22px;
+      min-height: 44px;
+      border-radius: 9999px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+    }
+    .call-pill {
+      background: var(--color-accent);
+      color: var(--color-on-accent);
+      padding: 10px 22px;
+      min-height: 44px;
+      border-radius: 9999px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap" id="main-content">
+    <section class="panel" aria-labelledby="nf-title">
+      <span class="badge">مسیر یافت نشد (۴۰۴)</span>
+      <h1 id="nf-title">این خدمت یا محله در فهرست فعلی پیدا نشد</h1>
+      <p>ممکن است نشانی واردشده ناقص باشد یا منقضی شده باشد. می‌توانید به صفحه اصلی برگردید یا برای راهنمایی فوری تماس بگیرید.</p>
+      <div class="actions">
+        <a class="btn-primary" href="./index.html">بازگشت به صفحه اصلی</a>
+        <a class="call-pill" href="tel:+15035550148">تماس فوری <span class="ltr">(503) 555-0148</span></a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

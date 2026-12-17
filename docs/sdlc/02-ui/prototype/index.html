@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوله‌کشی آبِ آرام | خدمات شبانه‌روزی لوله‌کشی در پورتلند (پیش‌نمونه)</title>
+  <style>
+    :root {
+      --color-primary: #163C36;
+      --color-on-primary: #FFFFFF;
+      --color-primary-hover: #1E4F47;
+      --color-primary-deep: #0F2925;
+      --color-secondary: #2A7B76;
+      --color-on-secondary: #FFFFFF;
+      --color-accent: #F2B63D;
+      --color-accent-hover: #E0A42B;
+      --color-on-accent: #0F2925;
+      --color-surface: #F7F9F8;
+      --color-surface-card: #FFFFFF;
+      --color-surface-tint: #EBF1EE;
+      --color-on-surface: #102622;
+      --color-on-surface-muted: #415954;
+      --color-on-hero-muted: #DCE9E4;
+      --color-border: #C9D8D3;
+      --color-border-dark: #2A5850;
+      --color-error-surface: #FEF3F2;
+      --color-on-error-surface: #912018;
+      --radius-sm: 8px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --radius-full: 9999px;
+      --font-sans: "Vazirmatn", "Vazir", "Segoe UI", Tahoma, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background: var(--color-surface);
+      color: var(--color-on-surface);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+
+    .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    .rtl-flip {
+      display: inline-block;
+      transform: scaleX(-1);
+    }
+
+    .skip-link {
+      position: absolute;
+      inset-inline-start: 16px;
+      top: -64px;
+      z-index: 100;
+      background: var(--color-accent);
+      color: var(--color-on-accent);
+      padding: 10px 18px;
+      border-radius: var(--radius-full);
+      font-weight: 700;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin-inline: auto;
+      padding-inline: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding-inline: 32px;
+      }
+    }
+
+    .demo-bar {
+      background: var(--color-primary-deep);
+      color: var(--color-on-hero-muted);
+      font-size: 13px;
+      padding: 8px 16px;
+      text-align: center;
+      border-bottom: 1px solid var(--color-border-dark);
+    }
+
+    /* Sticky Masthead */
+    .masthead {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .masthead-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 68px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--color-primary);
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--color-primary);
+      color: var(--color-on-primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    @media (min-width: 900px) {
+      .desktop-nav {
+        display: flex;
+      }
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--color-on-surface);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 14px;
+      min-height: 44px;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-btn:hover,
+    .nav-btn[aria-expanded="true"] {
+      background: var(--color-surface-tint);
+      color: var(--color-primary);
+    }
+
+    .masthead-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .call-pill {
+      background: var(--color-accent);
+      color: var(--color-on-accent);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px 14px;
+      min-height: 44px;
+      border-radius: var(--radius-full);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      border: none;
+      cursor: pointer;
+      transition: background-color 150ms ease-out;
+    }
+
+    .call-pill:hover {
+      background: var(--color-accent-hover);
+    }
+
+    @media (min-width: 480px) {
+      .call-pill {
+        font-size: 14px;
+        padding: 10px 18px;
+      }
+    }
+
+    .menu-toggle {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+      background: var(--color-surface-card);
+      color: var(--color-on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    @media (min-width: 900px) {
+      .menu-toggle {
+        display: none;
+      }
+    }
+
+    /* Mega Menu & Mobile Drawer */
+    .mega-panel {
+      display: none;
+      background: var(--color-surface-card);
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+      box-shadow: 0 16px 40px rgba(15, 41, 37, 0.14);
+      padding-block: 24px;
+    }
+
+    .mega-panel.open {
+      display: block;
+    }
+
+    .mega-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .mega-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      min-height: 44px;
+    }
+
+    .mega-item:hover {
+      border-color: var(--color-primary);
+      background: var(--color-surface-tint);
+    }
+
+    .mega-item strong {
+      font-size: 14px;
+      color: var(--color-primary);
+    }
+
+    .mega-item span {
+      font-size: 13px;
+      color: var(--color-on-surface-muted);
+    }
+
+    .mobile-drawer {
+      display: none;
+      background: var(--color-surface-card);
+      border-top: 1px solid var(--color-border);
+      padding: 16px;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .drawer-group {
+      margin-bottom: 16px;
+    }
+
+    .drawer-group h3 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      color: var(--color-on-surface-muted);
+    }
+
+    .drawer-links {
+      display: grid;
+      gap: 8px;
+    }
+
+    .drawer-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      min-height: 44px;
+      border-radius: var(--radius-md);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--color-primary);
+      color: var(--color-on-primary);
+      padding-block: 40px 56px;
+    }
+
+    @media (min-width: 900px) {
+      .hero {
+        padding-block: 64px 72px;
+      }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: 48px;
+      }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--color-primary-deep);
+      color: var(--color-on-hero-muted);
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--color-border-dark);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(26px, 4vw, 40px);
+      line-height: 1.3;
+      font-weight: 800;
+    }
+
+    .hero-lead {
+      margin: 0 0 24px;
+      color: var(--color-on-hero-muted);
+      font-size: 16px;
+      line-height: 1.75;
+      max-width: 58ch;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .btn-hero-secondary {
+      background: var(--color-primary-deep);
+      color: var(--color-on-primary);
+      border: 1px solid var(--color-border-dark);
+      padding: 10px 20px;
+      min-height: 44px;
+      border-radius: var(--radius-full);
+      font-weight: 600;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-hero-secondary:hover {
+      background: var(--color-primary-hover);
+    }
+
+    /* Finder Card */
+    .finder-card {
+      background: var(--color-surface-card);
+      color: var(--color-on-surface);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: 0 20px 44px rgba(10, 29, 26, 0.25);
+    }
+
+    .finder-title {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+
+    .finder-form {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .finder-form {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+        align-items: end;
+      }
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .field-group label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-on-surface-muted);
+    }
+
+    .field-group select {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      color: var(--color-on-surface);
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .btn-primary {
+      background: var(--color-primary);
+      color: var(--color-on-primary);
+      border: none;
+      border-radius: var(--radius-full);
+      padding: 10px 22px;
+      min-height: 44px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      background: var(--color-primary-hover);
+    }
+
+    .finder-status {
+      margin: 10px 0 0;
+      font-size: 13px;
+      color: var(--color-on-error-surface);
+      background: var(--color-error-surface);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      display: none;
+    }
+
+    .finder-status.visible {
+      display: block;
+    }
+
+    /* Portrait + Water Ripple */
+    .portrait-wrap {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid var(--color-border-dark);
+      background: var(--color-primary-deep);
+      aspect-ratio: 4 / 3;
+      max-width: 480px;
+      margin-inline: auto;
+      width: 100%;
+    }
+
+    .portrait-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .portrait-wrap canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: auto;
+    }
+
+    .portrait-caption {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--color-on-hero-muted);
+    }
+
+    .motion-chip {
+      background: var(--color-primary-deep);
+      color: var(--color-on-hero-muted);
+      border: 1px solid var(--color-border-dark);
+      border-radius: var(--radius-full);
+      padding: 6px 12px;
+      min-height: 36px;
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    /* Stats Row */
+    .stats-band {
+      background: var(--color-surface-card);
+      border-bottom: 1px solid var(--color-border);
+      padding-block: 28px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .stats-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .stat-card {
+      padding: 14px;
+      border-radius: var(--radius-lg);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--color-primary);
+      line-height: 1.3;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--color-on-surface-muted);
+    }
+
+    /* Sections */
+    .section {
+      padding-block: 56px;
+    }
+
+    .section-tint {
+      background: var(--color-surface-tint);
+    }
+
+    .section-head {
+      margin-bottom: 28px;
+      max-width: 65ch;
+    }
+
+    .section-head h2 {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 3vw, 30px);
+      line-height: 1.35;
+      color: var(--color-on-surface);
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--color-on-surface-muted);
+    }
+
+    /* Filter Chips & Services */
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .filter-chip {
+      background: var(--color-surface-card);
+      color: var(--color-on-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-full);
+      padding: 8px 16px;
+      min-height: 44px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-chip[aria-selected="true"] {
+      background: var(--color-primary);
+      color: var(--color-on-primary);
+      border-color: var(--color-primary);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    @media (min-width: 768px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .cards-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .service-card {
+      background: var(--color-surface-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .service-card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: var(--color-primary);
+    }
+
+    .service-card p {
+      margin: 0;
+      color: var(--color-on-surface-muted);
+      font-size: 14px;
+    }
+
+    .service-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--color-border);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-primary);
+    }
+
+    .inline-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      color: var(--color-primary);
+      font-weight: 700;
+    }
+
+    /* How it works */
+    .progress-track {
+      height: 8px;
+      background: var(--color-surface-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--color-primary);
+      transform-origin: right center;
+      transition: transform 200ms ease-out;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .steps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .steps-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .step-card {
+      background: var(--color-surface-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-full);
+      background: var(--color-primary);
+      color: var(--color-on-primary);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .step-card h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--color-on-surface-muted);
+    }
+
+    /* Willamette River Map */
+    .map-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (min-width: 900px) {
+      .map-layout {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      }
+    }
+
+    .map-stage {
+      position: relative;
+      background: var(--color-surface-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      aspect-ratio: 8 / 5;
+    }
+
+    .map-stage svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .map-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      background: var(--color-secondary);
+      color: var(--color-on-secondary);
+      border: 2px solid var(--color-surface-card);
+      border-radius: var(--radius-full);
+      padding: 4px 10px;
+      min-height: 36px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(15, 41, 37, 0.22);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .map-pin:hover,
+    .map-pin.active {
+      background: var(--color-primary);
+      z-index: 5;
+    }
+
+    @media (max-width: 480px) {
+      .map-pin {
+        font-size: 10px;
+        padding: 3px 7px;
+        min-height: 32px;
+      }
+    }
+
+    .area-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .area-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      min-height: 44px;
+      background: var(--color-surface-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+    }
+
+    .area-card:hover,
+    .area-card.active {
+      border-color: var(--color-primary);
+      background: var(--color-surface-tint);
+    }
+
+    .area-card strong {
+      display: block;
+      color: var(--color-primary);
+      font-size: 15px;
+    }
+
+    .area-card span {
+      font-size: 13px;
+      color: var(--color-on-surface-muted);
+    }
+
+    /* Reviews */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    @media (min-width: 768px) {
+      .reviews-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .review-card {
+      background: var(--color-surface-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .review-badge {
+      align-self: flex-start;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      background: var(--color-surface-tint);
+      color: var(--color-on-surface-muted);
+    }
+
+    /* Closing CTA & Footer */
+    .closing-cta {
+      background: var(--color-primary);
+      color: var(--color-on-primary);
+      border-radius: var(--radius-xl);
+      padding: 32px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .closing-cta h2 {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 3vw, 28px);
+    }
+
+    .closing-cta p {
+      margin: 0;
+      color: var(--color-on-hero-muted);
+    }
+
+    .footer {
+      background: var(--color-primary-deep);
+      color: var(--color-on-primary);
+      padding-block: 40px;
+      font-size: 14px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .footer a {
+      color: var(--color-on-hero-muted);
+      text-decoration: underline;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">پرش به محتوای اصلی</a>
+
+  <div class="demo-bar">
+    نسخه پیش‌نمونه نمایشی (پورتلند، اورگن) — نام کسب‌وکار، شماره تماس <span class="ltr">(503) 555-0148</span> و ایمیل <span class="ltr">hello@stillwaterplumbing.example</span> نمونه هستند.
+  </div>
+
+  <!-- COMPONENT: masthead-bar -->
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="brand" href="./index.html" aria-label="صفحه اصلی لوله‌کشی آبِ آرام">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2.5C12 2.5 6 9.5 6 14a6 6 0 0 0 12 0c0-4.5-6-11.5-6-11.5Z"/>
+          </svg>
+        </span>
+        <span>لوله‌کشی آبِ آرام</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="منوی اصلی">
+        <button class="nav-btn" type="button" id="btn-mega-services" aria-expanded="false" aria-controls="mega-services">
+          خدمات
+          <span aria-hidden="true">▾</span>
+        </button>
+        <button class="nav-btn" type="button" id="btn-mega-areas" aria-expanded="false" aria-controls="mega-areas">
+          محدوده خدمات
+          <span aria-hidden="true">▾</span>
+        </button>
+        <a class="nav-btn" href="#how-it-works">مراحل کار</a>
+        <a class="nav-btn" href="./not-found.html">نمای خطای ۴۰۴</a>
+      </nav>
+
+      <div class="masthead-actions">
+        <a class="call-pill" href="tel:+15035550148" aria-label="تماس فوری با شماره 503-555-0148">
+          <span>تماس فوری</span>
+        </a>
+        <button class="menu-toggle" type="button" id="btn-mobile-menu" aria-expanded="false" aria-controls="mobile-drawer" aria-label="باز کردن منوی موبایل">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <div class="mega-panel" id="mega-services" role="region" aria-label="فهرست خدمات">
+      <div class="container mega-grid">
+        <a class="mega-item" href="./service-detail.html#emergency-leak">
+          <strong>رفع ترکیدگی و نشت اضطراری</strong>
+          <span>اعزام فوری ۲۴ ساعته برای قطع نشت و جلوگیری از خسارت</span>
+        </a>
+        <a class="mega-item" href="./service-detail.html#drain-cleaning">
+          <strong>لوله‌بازکنی و شست‌وشوی پرفشار</strong>
+          <span>باز کردن گرفتگی فاضلاب بدون تخریب و آلودگی</span>
+        </a>
+        <a class="mega-item" href="./service-detail.html#water-heater-repair">
+          <strong>تعمیر و تعویض آبگرمکن</strong>
+          <span>سرویس آبگرمکن مخزنی و بدون مخزن با گارانتی قطعات</span>
+        </a>
+        <a class="mega-item" href="./service-detail.html#sewer-line-inspection">
+          <strong>تشخیص ترکیدگی و دوربین فاضلاب</strong>
+          <span>بازرسی ویدئویی دقیق لوله‌های اصلی پیش از تعمیر</span>
+        </a>
+        <a class="mega-item" href="./service-detail.html#pipe-repiping">
+          <strong>لوله‌کشی روکار و توکار ساختمان</strong>
+          <span>تعویض لوله‌های فرسوده گالوانیزه و مسی با استاندارد روز</span>
+        </a>
+        <a class="mega-item" href="./service-detail.html#fixture-installation">
+          <strong>نصب و تعمیر شیرآلات و توالت فرنگی</strong>
+          <span>آب‌بندی مطمئن، نصب روشویی، شیر اهرمی و فلاش‌تانک</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="mega-panel" id="mega-areas" role="region" aria-label="محله‌های تحت پوشش">
+      <div class="container mega-grid">
+        <a class="mega-item" href="./area-detail.html#pearl-nw">
+          <strong>پِرل دیستریکت و شمال‌غرب</strong>
+          <span>حضور در ۳۰ تا ۴۵ دقیقه • کد پستی <span class="ltr">97209</span></span>
+        </a>
+        <a class="mega-item" href="./area-detail.html#alberta-ne">
+          <strong>آلبرتا و شمال‌شرق</strong>
+          <span>حضور در ۳۰ تا ۵۰ دقیقه • کد پستی <span class="ltr">97211</span></span>
+        </a>
+        <a class="mega-item" href="./area-detail.html#hawthorne-se">
+          <strong>هاوثورن و جنوب‌شرق</strong>
+          <span>حضور در ۲۵ تا ۴۰ دقیقه • کد پستی <span class="ltr">97214</span></span>
+        </a>
+        <a class="mega-item" href="./area-detail.html#sellwood-se">
+          <strong>سِل‌وود و مورلند</strong>
+          <span>حضور در ۳۵ تا ۵۰ دقیقه • کد پستی <span class="ltr">97202</span></span>
+        </a>
+        <a class="mega-item" href="./area-detail.html#st-johns-north">
+          <strong>سنت‌جانز و شمال پورتلند</strong>
+          <span>حضور در ۴۰ تا ۶۰ دقیقه • کد پستی <span class="ltr">97203</span></span>
+        </a>
+        <a class="mega-item" href="./area-detail.html#hillsdale-sw">
+          <strong>هیلزدیل و جنوب‌غرب</strong>
+          <span>حضور در ۳۵ تا ۵۵ دقیقه • کد پستی <span class="ltr">97239</span></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" role="region" aria-label="منوی موبایل">
+      <div class="drawer-group">
+        <h3>خدمات لوله‌کشی</h3>
+        <div class="drawer-links">
+          <a class="drawer-link" href="./service-detail.html#emergency-leak"><span>رفع ترکیدگی و نشت اضطراری</span><span class="rtl-flip" aria-hidden="true">➜</span></a>
+          <a class="drawer-link" href="./service-detail.html#drain-cleaning"><span>لوله‌بازکنی پرفشار</span><span class="rtl-flip" aria-hidden="true">➜</span></a>
+          <a class="drawer-link" href="./service-detail.html#water-heater-repair"><span>تعمیر و تعویض آبگرمکن</span><span class="rtl-flip" aria-hidden="true">➜</span></a>
+        </div>
+      </div>
+      <div class="drawer-group">
+        <h3>محله‌های پورتلند</h3>
+        <div class="drawer-links">
+          <a class="drawer-link" href="./area-detail.html#hawthorne-se"><span>هاوثورن (SE Hawthorne)</span><span class="rtl-flip" aria-hidden="true">➜</span></a>
+          <a class="drawer-link" href="./area-detail.html#pearl-nw"><span>پِرل دیستریکت (NW Pearl)</span><span class="rtl-flip" aria-hidden="true">➜</span></a>
+          <a class="drawer-link" href="./area-detail.html#alberta-ne"><span>آلبرتا (NE Alberta)</span><span class="rtl-flip" aria-hidden="true">➜</span></a>
+        </div>
+      </div>
+      <a class="btn-primary" style="width:100%" href="mailto:hello@stillwaterplumbing.example">ارسال ایمیل: <span class="ltr">hello@stillwaterplumbing.example</span></a>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- COMPONENT: hero-surface -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-badge">پاسخگویی شبانه‌روزی ۲۴/۷ در پورتلند (نسخه نمایشی)</span>
+          <h1>لوله‌کشی مطمئن، تمیز و بدون دردسر برای خانه شما</h1>
+          <p class="hero-lead">
+            از نشت ناگهانی لوله تا تعمیر آبگرمکن و باز کردن گرفتگی فاضلاب؛ تکنسین‌های مجاز ما پیش از شروع کار برآورد شفاف هزینه را اعلام می‌کنند و محل کار را کاملاً تمیز تحویل می‌دهند.
+          </p>
+
+          <div class="hero-ctas">
+            <a class="call-pill" href="tel:+15035550148">
+              <span>تماس فوری</span>
+              <span class="ltr">(503) 555-0148</span>
+            </a>
+            <a class="btn-hero-secondary" href="mailto:hello@stillwaterplumbing.example">
+              <span>ارسال ایمیل</span>
+              <span class="ltr">hello@stillwaterplumbing.example</span>
+            </a>
+          </div>
+
+          <!-- COMPONENT: finder-card -->
+          <div class="finder-card">
+            <h2 class="finder-title">بررسی سریع خدمت و پوشش محله شما</h2>
+            <form class="finder-form" id="hero-finder-form" novalidate>
+              <div class="field-group">
+                <label for="finder-service">نوع خدمت مورد نیاز</label>
+                <select id="finder-service" name="service">
+                  <option value="">انتخاب خدمت...</option>
+                  <option value="emergency-leak">رفع ترکیدگی و نشت اضطراری</option>
+                  <option value="drain-cleaning">لوله‌بازکنی و شست‌وشوی پرفشار</option>
+                  <option value="water-heater-repair">تعمیر و تعویض آبگرمکن</option>
+                  <option value="sewer-line-inspection">تشخیص ترکیدگی و دوربین فاضلاب</option>
+                  <option value="pipe-repiping">لوله‌کشی روکار و توکار</option>
+                  <option value="fixture-installation">نصب و تعمیر شیرآلات</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="finder-area">محله شما</label>
+                <select id="finder-area" name="area">
+                  <option value="">انتخاب محله...</option>
+                  <option value="hawthorne-se">هاوثورن و جنوب‌شرق</option>
+                  <option value="pearl-nw">پِرل دیستریکت و شمال‌غرب</option>
+                  <option value="alberta-ne">آلبرتا و شمال‌شرق</option>
+                  <option value="sellwood-se">سِل‌وود و مورلند</option>
+                  <option value="st-johns-north">سنت‌جانز و شمال</option>
+                  <option value="hillsdale-sw">هیلزدیل و جنوب‌غرب</option>
+                </select>
+              </div>
+              <button class="btn-primary" type="submit">بررسی پوشش</button>
+            </form>
+            <p class="finder-status" id="finder-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div>
+          <div class="portrait-wrap" id="portrait-wrap">
+            <img
+              id="hero-portrait-img"
+              width="640"
+              height="480"
+              alt="تصویر تکنسین لوله‌کشی آبِ آرام با پس‌زمینه موج آب (پیش‌نمایش)"
+              src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23163C36'/%3E%3Cstop offset='100%25' stop-color='%230F2925'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='640' height='480' fill='url(%23bg)'/%3E%3Ccircle cx='320' cy='240' r='175' fill='none' stroke='%232A7B76' stroke-opacity='0.45' stroke-width='2'/%3E%3Ccircle cx='320' cy='240' r='130' fill='none' stroke='%23F2B63D' stroke-opacity='0.35' stroke-width='2'/%3E%3Ccircle cx='320' cy='165' r='52' fill='%23DCE9E4'/%3E%3Cpath d='M215 395c0-66 47-112 105-112s105 46 105 112z' fill='%232A7B76'/%3E%3Cpath d='M265 292h110v28H265z' fill='%23F2B63D' rx='8'/%3E%3Ctext x='320' y='442' text-anchor='middle' fill='%23DCE9E4' font-family='Tahoma,sans-serif' font-size='20'%3EStillwater Portrait Asset (Bundled Locally)%3C/text%3E%3C/svg%3E"
+            />
+            <canvas id="ripple-canvas" aria-hidden="true"></canvas>
+          </div>
+          <div class="portrait-caption">
+            <span id="ripple-mode-label">افکت موج آب تعاملی فعال (حرکت نشانگر روی تصویر)</span>
+            <button class="motion-chip" type="button" id="toggle-reduced-motion">شبیه‌سازی کاهش حرکت</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Row -->
+    <section class="stats-band" aria-label="آمار خدمات">
+      <div class="container stats-grid">
+        <div class="stat-card">
+          <div class="stat-value">کمتر از ۴۵ دقیقه</div>
+          <div class="stat-label">میانگین زمان اعزام در محدوده پورتلند</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">۲۴/۷ شبانه‌روزی</div>
+          <div class="stat-label">پاسخگویی مستقیم تلفنی بدون صف انتظار</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">۴.۹ از ۵</div>
+          <div class="stat-label">میانگین رضایت مشتریان نمونه</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">۱۰۰٪ شفاف</div>
+          <div class="stat-label">اعلام هزینه قطعی پیش از شروع تعمیر</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Explorer -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2>خدمات تخصصی لوله‌کشی</h2>
+          <p>دسته‌بندی مورد نظر را انتخاب کنید یا برای مشاهده جزئیات کامل هر خدمت، روی کارت آن بزنید.</p>
+        </div>
+
+        <div class="filter-tabs" role="tablist" aria-label="فیلتر دسته‌بندی خدمات">
+          <button class="filter-chip" type="button" role="tab" aria-selected="true" data-filter="all">همه خدمات</button>
+          <button class="filter-chip" type="button" role="tab" aria-selected="false" data-filter="emergency">اورژانسی</button>
+          <button class="filter-chip" type="button" role="tab" aria-selected="false" data-filter="drains">لوله‌بازکنی و فاضلاب</button>
+          <button class="filter-chip" type="button" role="tab" aria-selected="false" data-filter="water-heaters">آبگرمکن</button>
+          <button class="filter-chip" type="button" role="tab" aria-selected="false" data-filter="fixtures-pipes">شیرآلات و لوله‌کشی</button>
+        </div>
+
+        <div class="cards-grid" id="services-grid">
+          <article class="service-card" data-category="emergency">
+            <div>
+              <h3>رفع ترکیدگی و نشت اضطراری</h3>
+              <p>ایمن‌سازی فوری محل نشت، قطع جریان آب و تعمیر دائمی لوله‌های ترکیده در کمترین زمان.</p>
+            </div>
+            <div class="service-meta">
+              <span>اعزام ۳۰ تا ۴۵ دقیقه</span>
+              <a class="inline-link" href="./service-detail.html#emergency-leak">جزئیات <span class="rtl-flip" aria-hidden="true">➜</span></a>
+            </div>
+          </article>
+
+          <article class="service-card" data-category="drains">
+            <div>
+              <h3>لوله‌بازکنی و شست‌وشوی پرفشار</h3>
+              <p>باز کردن گرفتگی چربی، رسوب و ریشه در خطوط اصلی آشپزخانه و حمام بدون آسیب به لوله.</p>
+            </div>
+            <div class="service-meta">
+              <span>اعزام همان روز</span>
+              <a class="inline-link" href="./service-detail.html#drain-cleaning">جزئیات <span class="rtl-flip" aria-hidden="true">➜</span></a>
+            </div>
+          </article>
+
+          <article class="service-card" data-category="water-heaters">
+            <div>
+              <h3>تعمیر و تعویض آبگرمکن</h3>
+              <p>عیب‌یابی ترموستات، مشعل و نشت مخزن برای آبگرمکن‌های مخزنی و بدون مخزن.</p>
+            </div>
+            <div class="service-meta">
+              <span>سرویس همان روز</span>
+              <a class="inline-link" href="./service-detail.html#water-heater-repair">جزئیات <span class="rtl-flip" aria-hidden="true">➜</span></a>
+            </div>
+          </article>
+
+          <article class="service-card" data-category="drains">
+            <div>
+              <h3>تشخیص ترکیدگی و دوربین فاضلاب</h3>
+              <p>ارسال دوربین فیبر نوری برای پیدا کردن دقیق محل شکستگی یا گرفتگی بدون کنده‌کاری.</p>
+            </div>
+            <div class="service-meta">
+              <span>گزارش تصویری کامل</span>
+              <a class="inline-link" href="./service-detail.html#sewer-line-inspection">جزئیات <span class="rtl-flip" aria-hidden="true">➜</span></a>
+            </div>
+          </article>
+
+          <article class="service-card" data-category="fixtures-pipes">
+            <div>
+              <h3>لوله‌کشی روکار و توکار ساختمان</h3>
+              <p>جایگزینی لوله‌های فرسوده با لوله‌های پنج‌لایه، PEX یا مسی با تست فشار استاندارد.</p>
+            </div>
+            <div class="service-meta">
+              <span>بازدید و برآورد رایگان</span>
+              <a class="inline-link" href="./service-detail.html#pipe-repiping">جزئیات <span class="rtl-flip" aria-hidden="true">➜</span></a>
+            </div>
+          </article>
+
+          <article class="service-card" data-category="fixtures-pipes">
+            <div>
+              <h3>نصب و تعمیر شیرآلات و توالت فرنگی</h3>
+              <p>نصب اصولی شیرآلات آشپزخانه، روشویی، وال‌هنگ و فلاش‌تانک با آب‌بندی کامل.</p>
+            </div>
+            <div class="service-meta">
+              <span>زمان‌بندی منعطف</span>
+              <a class="inline-link" href="./service-detail.html#fixture-installation">جزئیات <span class="rtl-flip" aria-hidden="true">➜</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section section-tint" id="how-it-works">
+      <div class="container">
+        <div class="section-head">
+          <h2>مراحل انجام کار با آبِ آرام</h2>
+          <p>روند شفاف چهارمرحله‌ای که در حالت کاهش حرکت به‌صورت کامل و ثابت نمایش داده می‌شود.</p>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="process-progress"></div>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">۱</div>
+            <h3>تماس یا ارسال ایمیل</h3>
+            <p>مشکل خود را شرح دهید تا نزدیک‌ترین تکنسین با تجهیزات کامل هماهنگ شود.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">۲</div>
+            <h3>بررسی و اعلام هزینه قطعی</h3>
+            <p>پیش از باز کردن حتی یک آچار، مبلغ دقیق و زمان اجرا به شما اعلام می‌شود.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">۳</div>
+            <h3>تعمیر اصولی با قطعات استاندارد</h3>
+            <p>انجام کار مطابق کدهای فنی با قطعات دارای ضمانت و تست نشتی.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">۴</div>
+            <h3>بازبینی و تحویل تمیز</h3>
+            <p>تست نهایی فشار آب همراه با شما و نظافت کامل محیط پیش از خروج.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Service Areas Map -->
+    <section class="section" id="areas">
+      <div class="container">
+        <div class="section-head">
+          <h2>نقشه محله‌های تحت پوشش در اطراف رودخانه ویلامت</h2>
+          <p>برای مشاهده زمان رسیدن تکنسین و خدمات هر محله، روی نقطه نقشه یا نام محله در فهرست بزنید.</p>
+        </div>
+
+        <div class="map-layout">
+          <div class="map-stage">
+            <svg viewBox="0 0 800 500" aria-hidden="true">
+              <rect width="800" height="500" fill="#EBF1EE"/>
+              <!-- Grid lines -->
+              <path d="M0 125H800M0 250H800M0 375H800M200 0V500M400 0V500M600 0V500" stroke="#D5E2DD" stroke-width="1"/>
+              <!-- Willamette River path -->
+              <path d="M240 0 C255 85, 315 125, 330 210 C345 295, 395 340, 415 500" fill="none" stroke="#2A7B76" stroke-width="38" stroke-linecap="round" opacity="0.28"/>
+              <path d="M240 0 C255 85, 315 125, 330 210 C345 295, 395 340, 415 500" fill="none" stroke="#1F5E5B" stroke-width="18" stroke-linecap="round" opacity="0.65"/>
+              <!-- Bridges -->
+              <line x1="270" y1="150" x2="380" y2="150" stroke="#163C36" stroke-width="4" stroke-dasharray="6 4"/>
+              <line x1="305" y1="245" x2="415" y2="245" stroke="#163C36" stroke-width="4" stroke-dasharray="6 4"/>
+              <line x1="340" y1="355" x2="455" y2="355" stroke="#163C36" stroke-width="4" stroke-dasharray="6 4"/>
+              <text x="365" y="472" fill="#163C36" font-family="Tahoma, sans-serif" font-size="14" font-weight="700">رودخانه ویلامت (Willamette River)</text>
+            </svg>
+
+            <a class="map-pin" style="left:25.6%; top:19%;" href="./area-detail.html#st-johns-north" data-area="st-johns-north" aria-label="محله سنت‌جانز و شمال پورتلند — حضور ۴۰ تا ۶۰ دقیقه">سنت‌جانز</a>
+            <a class="map-pin" style="left:33.1%; top:35%;" href="./area-detail.html#pearl-nw" data-area="pearl-nw" aria-label="محله پِرل دیستریکت و شمال‌غرب — حضور ۳۰ تا ۴۵ دقیقه">پِرل</a>
+            <a class="map-pin" style="left:68.1%; top:31%;" href="./area-detail.html#alberta-ne" data-area="alberta-ne" aria-label="محله آلبرتا و شمال‌شرق — حضور ۳۰ تا ۵۰ دقیقه">آلبرتا</a>
+            <a class="map-pin" style="left:70%; top:57%;" href="./area-detail.html#hawthorne-se" data-area="hawthorne-se" aria-label="محله هاوثورن و جنوب‌شرق — حضور ۲۵ تا ۴۰ دقیقه">هاوثورن</a>
+            <a class="map-pin" style="left:31.9%; top:69%;" href="./area-detail.html#hillsdale-sw" data-area="hillsdale-sw" aria-label="محله هیلزدیل و جنوب‌غرب — حضور ۳۵ تا ۵۵ دقیقه">هیلزدیل</a>
+            <a class="map-pin" style="left:64.4%; top:81%;" href="./area-detail.html#sellwood-se" data-area="sellwood-se" aria-label="محله سِل‌وود و مورلند — حضور ۳۵ تا ۵۰ دقیقه">سِل‌وود</a>
+          </div>
+
+          <div class="area-list" aria-label="فهرست محله‌های تحت پوشش">
+            <a class="area-card" href="./area-detail.html#hawthorne-se" data-area="hawthorne-se">
+              <div>
+                <strong>هاوثورن و جنوب‌شرق (SE Hawthorne)</strong>
+                <span>حضور ۲۵ تا ۴۰ دقیقه • کد پستی <span class="ltr">97214</span></span>
+              </div>
+              <span class="rtl-flip" aria-hidden="true">➜</span>
+            </a>
+            <a class="area-card" href="./area-detail.html#pearl-nw" data-area="pearl-nw">
+              <div>
+                <strong>پِرل دیستریکت و شمال‌غرب (NW Pearl)</strong>
+                <span>حضور ۳۰ تا ۴۵ دقیقه • کد پستی <span class="ltr">97209</span></span>
+              </div>
+              <span class="rtl-flip" aria-hidden="true">➜</span>
+            </a>
+            <a class="area-card" href="./area-detail.html#alberta-ne" data-area="alberta-ne">
+              <div>
+                <strong>آلبرتا و شمال‌شرق (NE Alberta)</strong>
+                <span>حضور ۳۰ تا ۵۰ دقیقه • کد پستی <span class="ltr">97211</span></span>
+              </div>
+              <span class="rtl-flip" aria-hidden="true">➜</span>
+            </a>
+            <a class="area-card" href="./area-detail.html#sellwood-se" data-area="sellwood-se">
+              <div>
+                <strong>سِل‌وود و مورلند (SE Sellwood)</strong>
+                <span>حضور ۳۵ تا ۵۰ دقیقه • کد پستی <span class="ltr">97202</span></span>
+              </div>
+              <span class="rtl-flip" aria-hidden="true">➜</span>
+            </a>
+            <a class="area-card" href="./area-detail.html#st-johns-north" data-area="st-johns-north">
+              <div>
+                <strong>سنت‌جانز و شمال (North St. Johns)</strong>
+                <span>حضور ۴۰ تا ۶۰ دقیقه • کد پستی <span class="ltr">97203</span></span>
+              </div>
+              <span class="rtl-flip" aria-hidden="true">➜</span>
+            </a>
+            <a class="area-card" href="./area-detail.html#hillsdale-sw" data-area="hillsdale-sw">
+              <div>
+                <strong>هیلزدیل و جنوب‌غرب (SW Hillsdale)</strong>
+                <span>حضور ۳۵ تا ۵۵ دقیقه • کد پستی <span class="ltr">97239</span></span>
+              </div>
+              <span class="rtl-flip" aria-hidden="true">➜</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="section section-tint" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <h2>دیدگاه همسایه‌ها و مشتریان (نمونه نمایشی)</h2>
+          <p>تمامی دیدگاه‌های زیر متن نمونه جهت ارزیابی طراحی هستند و پیش از انتشار نهایی جایگزین می‌شوند.</p>
+        </div>
+        <div class="reviews-grid">
+          <article class="review-card">
+            <span class="review-badge">نظر نمایشی • هاوثورن</span>
+            <p>«نیمه‌شب زیر سینک آشپزخانه ترکیدگی داشتیم. کمتر از ۴۰ دقیقه رسیدند، قیمت را قبل از کار گفتند و فضا را کاملاً خشک و تمیز تحویل دادند.»</p>
+            <strong>سارا م. — رفع نشت اضطراری</strong>
+          </article>
+          <article class="review-card">
+            <span class="review-badge">نظر نمایشی • پِرل دیستریکت</span>
+            <p>«با دوربین فیبر نوری مشکل لوله اصلی را دقیق نشان دادند و بدون تخریب اضافه فاضلاب را شست‌وشو و باز کردند.»</p>
+            <strong>امیرحسین ر. — دوربین فاضلاب</strong>
+          </article>
+          <article class="review-card">
+            <span class="review-badge">نظر نمایشی • آلبرتا</span>
+            <p>«برخورد محترمانه، وقت‌شناسی و توضیح روشن درباره نگهداری آبگرمکن. فاکتور نهایی دقیقاً مطابق برآورد اولیه بود.»</p>
+            <strong>نیلوفر ک. — سرویس آبگرمکن</strong>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="closing-cta">
+          <div>
+            <h2>نیاز به مشاوره یا اعزام فوری تکنسین دارید؟</h2>
+            <p>همین حالا تماس بگیرید تا وضعیت را بررسی کنیم و نزدیک‌ترین کارشناس را بفرستیم.</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+            <a class="call-pill" href="tel:+15035550148">تماس فوری <span class="ltr">(503) 555-0148</span></a>
+            <a class="btn-hero-secondary" href="mailto:hello@stillwaterplumbing.example">ارسال ایمیل</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>لوله‌کشی آبِ آرام (نسخه نمایشی)</strong>
+        <p>۱۴۲۰ بلوار هاوثورن، پورتلند، اورگن (آدرس نمایشی)</p>
+        <p>پروانه کسب نمونه (<span class="ltr">OR CCB #000000</span>)</p>
+      </div>
+      <div>
+        <strong>راه‌های ارتباطی نمونه</strong>
+        <p>تلفن: <a href="tel:+15035550148"><span class="ltr">(503) 555-0148</span></a></p>
+        <p>ایمیل: <a href="mailto:hello@stillwaterplumbing.example"><span class="ltr">hello@stillwaterplumbing.example</span></a></p>
+      </div>
+      <div>
+        <strong>مسیرهای سریع</strong>
+        <p><a href="./service-detail.html#emergency-leak">رفع نشت اضطراری</a></p>
+        <p><a href="./area-detail.html#hawthorne-se">محدوده هاوثورن</a></p>
+        <p><a href="./not-found.html">نمای خطای مسیر نامعتبر</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const btnServices = document.getElementById('btn-mega-services');
+      const btnAreas = document.getElementById('btn-mega-areas');
+      const panelServices = document.getElementById('mega-services');
+      const panelAreas = document.getElementById('mega-areas');
+      const btnMobile = document.getElementById('btn-mobile-menu');
+      const drawerMobile = document.getElementById('mobile-drawer');
+      let lastTrigger = null;
+
+      function closeMenus(restoreFocus) {
+        [btnServices, btnAreas, btnMobile].forEach((b) => b.setAttribute('aria-expanded', 'false'));
+        [panelServices, panelAreas, drawerMobile].forEach((p) => p.classList.remove('open'));
+        if (restoreFocus && lastTrigger) {
+          lastTrigger.focus();
+          lastTrigger = null;
+        }
+      }
+
+      function togglePanel(btn, panel) {
+        const isOpen = panel.classList.contains('open');
+        closeMenus(false);
+        if (!isOpen) {
+          panel.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+          lastTrigger = btn;
+        }
+      }
+
+      btnServices.addEventListener('click', () => togglePanel(btnServices, panelServices));
+      btnAreas.addEventListener('click', () => togglePanel(btnAreas, panelAreas));
+      btnMobile.addEventListener('click', () => togglePanel(btnMobile, drawerMobile));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMenus(true);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.masthead')) closeMenus(false);
+      });
+
+      // Finder routing
+      const finderForm = document.getElementById('hero-finder-form');
+      const selectService = document.getElementById('finder-service');
+      const selectArea = document.getElementById('finder-area');
+      const finderStatus = document.getElementById('finder-status');
+
+      finderForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const s = selectService.value;
+        const a = selectArea.value;
+        if (!s && !a) {
+          finderStatus.textContent = 'لطفاً حداقل یک خدمت یا یک محله را انتخاب کنید.';
+          finderStatus.classList.add('visible');
+          selectService.focus();
+          return;
+        }
+        finderStatus.classList.remove('visible');
+        if (s) {
+          const query = a ? '?area=' + encodeURIComponent(a) : '';
+          window.location.href = './service-detail.html' + query + '#' + s;
+        } else {
+          window.location.href = './area-detail.html#' + a;
+        }
+      });
+
+      // Services filter tabs
+      const tabs = document.querySelectorAll('.filter-chip');
+      const cards = document.querySelectorAll('#services-grid .service-card');
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((t) => t.setAttribute('aria-selected', 'false'));
+          tab.setAttribute('aria-selected', 'true');
+          const filter = tab.getAttribute('data-filter');
+          cards.forEach((card) => {
+            const match = filter === 'all' || card.getAttribute('data-category') === filter;
+            card.style.display = match ? 'flex' : 'none';
+          });
+        });
+      });
+
+      // Synchronized map hover/focus highlights
+      document.querySelectorAll('[data-area]').forEach((el) => {
+        const slug = el.getAttribute('data-area');
+        el.addEventListener('mouseenter', () => {
+          document.querySelectorAll('[data-area="' + slug + '"]').forEach((m) => m.classList.add('active'));
+        });
+        el.addEventListener('mouseleave', () => {
+          document.querySelectorAll('[data-area="' + slug + '"]').forEach((m) => m.classList.remove('active'));
+        });
+      });
+
+      // Canvas water ripple demo + reduced-motion toggle
+      const canvas = document.getElementById('ripple-canvas');
+      const ctx = canvas.getContext('2d');
+      const toggleBtn = document.getElementById('toggle-reduced-motion');
+      const modeLabel = document.getElementById('ripple-mode-label');
+      const progressFill = document.getElementById('process-progress');
+      const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let forceReduced = mq.matches;
+      const ripples = [];
+      let rafId = null;
+
+      function updateMotionUI() {
+        if (forceReduced) {
+          canvas.style.display = 'none';
+          if (rafId) cancelAnimationFrame(rafId);
+          rafId = null;
+          ripples.length = 0;
+          progressFill.style.transform = 'scaleX(1)';
+          modeLabel.textContent = 'حالت کاهش حرکت فعال — نمایش تصویر ثابت بدون موج';
+          toggleBtn.textContent = 'بازگشت به افکت موج';
+        } else {
+          canvas.style.display = 'block';
+          modeLabel.textContent = 'افکت موج آب تعاملی فعال (حرکت نشانگر روی تصویر)';
+          toggleBtn.textContent = 'شبیه‌سازی کاهش حرکت';
+        }
+      }
+
+      function drawRipples(now) {
+        if (forceReduced) return;
+        const rect = canvas.getBoundingClientRect();
+        if (canvas.width !== rect.width || canvas.height !== rect.height) {
+          canvas.width = Math.max(1, Math.floor(rect.width));
+          canvas.height = Math.max(1, Math.floor(rect.height));
+        }
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const r = ripples[i];
+          const age = (now - r.t) / 900;
+          if (age >= 1) {
+            ripples.splice(i, 1);
+            continue;
+          }
+          const radius = 12 + age * 85;
+          ctx.beginPath();
+          ctx.arc(r.x, r.y, radius, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(220, 233, 228, ' + (0.55 * (1 - age)).toFixed(2) + ')';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+        if (ripples.length > 0) {
+          rafId = requestAnimationFrame(drawRipples);
+        } else {
+          rafId = null;
+        }
+      }
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (forceReduced) return;
+        const rect = canvas.getBoundingClientRect();
+        ripples.push({ x: e.clientX - rect.left, y: e.clientY - rect.top, t: performance.now() });
+        if (ripples.length > 4) ripples.shift();
+        if (!rafId) rafId = requestAnimationFrame(drawRipples);
+      });
+
+      toggleBtn.addEventListener('click', () => {
+        forceReduced = !forceReduced;
+        updateMotionUI();
+      });
+
+      mq.addEventListener('change', (e) => {
+        forceReduced = e.matches;
+        updateMotionUI();
+      });
+
+      // Scroll progress on How It Works band (disabled under reduced motion)
+      function updateScrollProgress() {
+        if (forceReduced) {
+          progressFill.style.transform = 'scaleX(1)';
+          return;
+        }
+        const band = document.getElementById('how-it-works');
+        const rect = band.getBoundingClientRect();
+        const vh = window.innerHeight || 800;
+        const ratio = Math.min(1, Math.max(0.25, (vh - rect.top) / (rect.height + vh * 0.4)));
+        progressFill.style.transform = 'scaleX(' + ratio.toFixed(3) + ')';
+      }
+
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+      updateMotionUI();
+      updateScrollProgress();
+    })();
+  </script>
+</body>
+</html>

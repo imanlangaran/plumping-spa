@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جزئیات خدمت | لوله‌کشی آبِ آرام (پیش‌نمونه)</title>
+  <style>
+    :root {
+      --color-primary: #163C36;
+      --color-on-primary: #FFFFFF;
+      --color-primary-hover: #1E4F47;
+      --color-primary-deep: #0F2925;
+      --color-accent: #F2B63D;
+      --color-accent-hover: #E0A42B;
+      --color-on-accent: #0F2925;
+      --color-surface: #F7F9F8;
+      --color-surface-card: #FFFFFF;
+      --color-surface-tint: #EBF1EE;
+      --color-on-surface: #102622;
+      --color-on-surface-muted: #415954;
+      --color-on-hero-muted: #DCE9E4;
+      --color-border: #C9D8D3;
+      --color-border-dark: #2A5850;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background: var(--color-surface);
+      color: var(--color-on-surface);
+      font-family: "Vazirmatn", "Vazir", "Segoe UI", Tahoma, sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+    .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+    .rtl-flip { display: inline-block; transform: scaleX(-1); }
+    .container { width: 100%; max-width: 1120px; margin-inline: auto; padding-inline: 16px; }
+    @media (min-width: 768px) { .container { padding-inline: 32px; } }
+    .masthead {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--color-surface-card);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .masthead-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 68px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      font-weight: 800;
+      color: var(--color-primary);
+    }
+    .call-pill {
+      background: var(--color-accent);
+      color: var(--color-on-accent);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 16px;
+      min-height: 44px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .call-pill:hover { background: var(--color-accent-hover); }
+    .hero-banner {
+      background: var(--color-primary);
+      color: var(--color-on-primary);
+      padding-block: 36px 44px;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      color: var(--color-on-hero-muted);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .hero-banner h1 { margin: 0 0 12px; font-size: clamp(24px, 4vw, 34px); line-height: 1.35; }
+    .hero-banner p { margin: 0 0 20px; color: var(--color-on-hero-muted); max-width: 65ch; }
+    .area-banner {
+      margin-top: 16px;
+      display: none;
+      background: var(--color-primary-deep);
+      border: 1px solid var(--color-border-dark);
+      color: var(--color-on-hero-muted);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+    }
+    .area-banner.visible { display: inline-block; }
+    .content-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      padding-block: 40px 56px;
+    }
+    @media (min-width: 840px) {
+      .content-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); }
+    }
+    .card {
+      background: var(--color-surface-card);
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 19px; color: var(--color-primary); }
+    .card ul { margin: 0; padding-inline-start: 20px; display: grid; gap: 8px; }
+    .btn-secondary {
+      background: var(--color-surface-tint);
+      color: var(--color-on-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 9999px;
+      padding: 10px 18px;
+      min-height: 44px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+    }
+    .footer {
+      background: var(--color-primary-deep);
+      color: var(--color-on-hero-muted);
+      padding-block: 24px;
+      text-align: center;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="brand" href="./index.html">لوله‌کشی آبِ آرام</a>
+      <a class="call-pill" href="tel:+15035550148">تماس فوری <span class="ltr">(503) 555-0148</span></a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero-banner">
+      <div class="container">
+        <a class="back-link" href="./index.html">
+          <span class="rtl-flip" aria-hidden="true">➜</span>
+          <span>بازگشت به صفحه اصلی</span>
+        </a>
+        <h1 id="service-title">رفع ترکیدگی و نشت اضطراری</h1>
+        <p id="service-desc">ایمن‌سازی فوری محل نشت، قطع جریان آب و تعمیر دائمی لوله‌های ترکیده در کمترین زمان.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:12px;">
+          <a class="call-pill" href="tel:+15035550148">تماس فوری <span class="ltr">(503) 555-0148</span></a>
+          <a class="back-link" style="margin:0; border:1px solid #2A5850; border-radius:9999px; padding:10px 18px; background:#0F2925;" href="mailto:hello@stillwaterplumbing.example">ارسال ایمیل</a>
+        </div>
+        <div class="area-banner" id="selected-area-banner"></div>
+      </div>
+    </section>
+
+    <section class="container content-grid">
+      <div>
+        <div class="card">
+          <h2>موارد شامل این خدمت</h2>
+          <ul id="service-checklist"></ul>
+        </div>
+        <div class="card">
+          <h2>نشانه‌های رایج که نیاز به بررسی دارند</h2>
+          <ul id="service-symptoms"></ul>
+        </div>
+      </div>
+      <aside>
+        <div class="card">
+          <h2>زمان پاسخگویی</h2>
+          <p id="service-eta">اعزام ۳۰ تا ۴۵ دقیقه</p>
+          <p style="font-size:13px; color:#415954;">پیش از شروع هرگونه عملیات تعمیر، هزینه نهایی به صورت مکتوب و شفاف اعلام می‌شود.</p>
+          <div style="display:grid; gap:10px; margin-top:16px;">
+            <a class="call-pill" style="justify-content:center;" href="tel:+15035550148">تماس مستقیم</a>
+            <a class="btn-secondary" href="./index.html#services">مشاهده همه خدمات</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="footer">
+    نسخه نمایشی لوله‌کشی آبِ آرام — اطلاعات تماس <span class="ltr">(503) 555-0148</span> و <span class="ltr">hello@stillwaterplumbing.example</span> نمونه هستند.
+  </footer>
+
+  <script>
+    (function () {
+      const SERVICES = {
+        'emergency-leak': {
+          title: 'رفع ترکیدگی و نشت اضطراری',
+          desc: 'ایمن‌سازی فوری محل نشت، قطع جریان آب، تخلیه رطوبت و تعمیر دائمی لوله‌های ترکیده در کمترین زمان.',
+          eta: 'اعزام فوری در ۳۰ تا ۴۵ دقیقه (۲۴/۷)',
+          checklist: ['بستن شیر اصلی و کنترل فشار شبکه', 'تشخیص نقطه دقیق نشت با ابزار غیرتخریبی', 'تعمیر یا تعویض قطعه آسیب‌دیده با ضمانت', 'تست فشار نهایی و تحویل تمیز محل'],
+          symptoms: ['صدای جریان آب پشت دیوار یا کف با وجود بسته بودن شیرها', 'لکه رطوبت، طبله کردن رنگ یا افت ناگهانی فشار آب', 'نشت فعال زیر سینک، آبگرمکن یا کنتور']
+        },
+        'drain-cleaning': {
+          title: 'لوله‌بازکنی و شست‌وشوی پرفشار',
+          desc: 'باز کردن گرفتگی چربی، رسوب و ریشه در خطوط اصلی آشپزخانه و حمام بدون آسیب به لوله.',
+          eta: 'اعزام همان روز در بازه ۶۰ دقیقه‌ای',
+          checklist: ['فنرزنی ایمن با سرمته متناسب با جنس لوله', 'شست‌وشوی هیدروجت پرفشار برای پاک‌سازی دیواره لوله', 'بررسی جریان خروجی و آب‌بندی اتصالات', 'ارائه راهکار پیشگیری از گرفتگی مجدد'],
+          symptoms: ['تخلیه کند سینک، وان یا کف‌شوی حمام', 'بوی نامطبوع فاضلاب در آشپزخانه یا سرویس', 'بالا زدن آب هنگام استفاده از ماشین لباسشویی']
+        },
+        'water-heater-repair': {
+          title: 'تعمیر و تعویض آبگرمکن',
+          desc: 'عیب‌یابی ترموستات، مشعل و نشت مخزن برای آبگرمکن‌های مخزنی و بدون مخزن.',
+          eta: 'سرویس همان روز با قطعات استاندارد',
+          checklist: ['تست مشعل، المنت، ترموکوپل و شیر اطمینان', 'رسوب‌زدایی و شست‌وشوی مخزن یا مبدل', 'تنظیم دمای ایمن و بررسی دودکش', 'تست نشتی گاز و آب پس از اتمام کار'],
+          symptoms: ['سرد شدن ناگهانی یا نوسان دمای آب', 'صدای تق‌تق یا جوشش از داخل مخزن', 'چکه آب از اطراف شیر اطمینان یا زیر آبگرمکن']
+        },
+        'sewer-line-inspection': {
+          title: 'تشخیص ترکیدگی و دوربین فاضلاب',
+          desc: 'ارسال دوربین فیبر نوری برای پیدا کردن دقیق محل شکستگی یا گرفتگی بدون کنده‌کاری.',
+          eta: 'رزرو همان روز همراه با ویدئوی گزارش',
+          checklist: ['ارسال دوربین ضدآب HD تا عمق مسیر فاضلاب', 'نقطه‌یابی عمق و موقعیت دقیق آسیب با ردیاب', 'توضیح وضعیت مسیر لوله روی نمایشگر برای مالک', 'ارائه برنامه تعمیر هدفمند بدون تخریب اضافه'],
+          symptoms: ['گرفتگی‌های مکرر در چندین سرویس هم‌زمان', 'فرورفتگی یا رطوبت غیرعادی در حیاط', 'بررسی سلامت لوله‌ها پیش از خرید یا بازسازی ملک']
+        },
+        'pipe-repiping': {
+          title: 'لوله‌کشی روکار و توکار ساختمان',
+          desc: 'جایگزینی لوله‌های فرسوده با لوله‌های پنج‌لایه، PEX یا مسی با تست فشار استاندارد.',
+          eta: 'بازدید تخصصی و زمان‌بندی منعطف',
+          checklist: ['نقشه‌برداری کامل مسیر لوله‌های آب سرد و گرم', 'اجرای انشعابات جدید با اتصالات استاندارد', 'آزمایش فشار هیدرواستاتیک پیش از بستن دیوار', 'عایق‌کاری صوتی و حرارتی مسیرهای حساس'],
+          symptoms: ['زنگ‌زدگی یا تغییر رنگ آب در شروع باز کردن شیر', 'افت شدید فشار هنگام باز بودن دو شیر هم‌زمان', 'لوله‌های گالوانیزه قدیمی با نشتی‌های پراکنده']
+        },
+        'fixture-installation': {
+          title: 'نصب و تعمیر شیرآلات و توالت فرنگی',
+          desc: 'نصب اصولی شیرآلات آشپزخانه، روشویی، وال‌هنگ و فلاش‌تانک با آب‌بندی کامل.',
+          eta: 'اعزام در بازه زمان‌بندی‌شده همان روز',
+          checklist: ['تست فشار ورودی و تعویض شلنگ‌های پیسوار فرسوده', 'نصب دقیق کارتریج، فلوتر و مکانیزم تخلیه', 'آب‌بندی تمیز با درزگیر ضدقارچ', 'بررسی عدم چکه در فشار کامل'],
+          symptoms: ['چکه مداوم از سرشیر یا پایه علمک', 'پر شدن کند مخزن توالت فرنگی یا صدای مداوم آب', 'سفت شدن یا هرز شدن اهرم شیرآلات']
+        }
+      };
+
+      const AREA_NAMES = {
+        'hawthorne-se': 'هاوثورن و جنوب‌شرق (SE Hawthorne)',
+        'pearl-nw': 'پِرل دیستریکت و شمال‌غرب (NW Pearl)',
+        'alberta-ne': 'آلبرتا و شمال‌شرق (NE Alberta)',
+        'sellwood-se': 'سِل‌وود و مورلند (SE Sellwood)',
+        'st-johns-north': 'سنت‌جانز و شمال (North St. Johns)',
+        'hillsdale-sw': 'هیلزدیل و جنوب‌غرب (SW Hillsdale)'
+      };
+
+      const slug = window.location.hash.replace(/^#\/?/, '') || 'emergency-leak';
+      const item = SERVICES[slug];
+      if (!item) {
+        window.location.replace('./not-found.html');
+        return;
+      }
+
+      document.title = item.title + ' | لوله‌کشی آبِ آرام';
+      document.getElementById('service-title').textContent = item.title;
+      document.getElementById('service-desc').textContent = item.desc;
+      document.getElementById('service-eta').textContent = item.eta;
+
+      const checklistEl = document.getElementById('service-checklist');
+      item.checklist.forEach((txt) => {
+        const li = document.createElement('li');
+        li.textContent = txt;
+        checklistEl.appendChild(li);
+      });
+
+      const symptomsEl = document.getElementById('service-symptoms');
+      item.symptoms.forEach((txt) => {
+        const li = document.createElement('li');
+        li.textContent = txt;
+        symptomsEl.appendChild(li);
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      const areaSlug = params.get('area');
+      if (areaSlug && AREA_NAMES[areaSlug]) {
+        const banner = document.getElementById('selected-area-banner');
+        banner.textContent = 'محله انتخابی شما: ' + AREA_NAMES[areaSlug] + ' — این خدمت در محدوده شما فعال است.';
+        banner.classList.add('visible');
+      }
+    })();
+  </script>
+</body>
+</html>
